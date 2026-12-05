@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talk-to-Sell · Voice-guided design</title>
+<style>
+:root{--ts:1;--brand:#7A1E2F;--brand-d:#5E1523;--brand-t:#F9E9EC;--cream:#FFFDF8;--sand:#FAF6EE;--sand2:#F3E8CF;--gold:#C6A15B;--line:#E4D3AC;--ink:#2B1C00;--muted:#5C4A3D;--ok:#1E6B3A;--ok-bg:#E8F3EA;--info:#1F4E8C;--info-bg:#EAF1FB;--warn:#7A4A00;--warn-bg:#FFF3DC;--r:14px;--focus:#1F4E8C}
+body.hc{--ink:#000;--muted:#241800;--line:#2B1C00;--brand:#5E1523;--brand-d:#3E0C16;--cream:#fff;--sand:#fff;--sand2:#EFE6D2;--brand-t:#fff;--ok:#0F4F28;--warn:#5E3600}
+body.hc .card,body.hc .btn.sec,body.hc input{border-width:2px;border-color:#000}
+*{box-sizing:border-box;margin:0}
+html{font-size:calc(16px*var(--ts))}
+body{font-family:ui-rounded,"Segoe UI",system-ui,-apple-system,sans-serif;font-size:1rem;line-height:1.5;color:var(--ink);background:#5E1523}
+.app{width:min(100%,430px);height:100dvh;margin:0 auto;background:var(--sand);display:flex;flex-direction:column;overflow:hidden;position:relative}
+#main{flex:1;overflow-y:auto;overscroll-behavior:contain}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button,select,input,textarea{font:inherit;color:inherit}
+svg.i{width:1.5rem;height:1.5rem;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header.bar{position:sticky;top:0;z-index:4;background:var(--cream);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:6px 12px;min-height:60px}
+header.bar h1{font-size:1.125rem;line-height:1.3;font-weight:700;flex:1}
+.back{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--sand);display:grid;place-items:center;cursor:pointer;flex:none;color:var(--brand)}
+.logo{width:40px;height:40px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;flex:none}
+.pad{padding:16px;display:flex;flex-direction:column;gap:14px}
+h2{font-size:1.25rem;line-height:1.3}h3{font-size:1rem}
+.sub{font-size:.9375rem;color:var(--muted)}.small{font-size:.875rem;color:var(--muted)}.c{text-align:center}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 18px;border-radius:var(--r);border:2px solid var(--brand);font-size:1.0625rem;font-weight:700;cursor:pointer;width:100%;background:var(--brand);color:#fff;text-align:center}
+.btn.sec{background:var(--cream);color:var(--brand);border-color:var(--line)}
+.btn.ok{background:var(--ok);border-color:var(--ok)}.btn.danger{background:var(--cream);color:#9B1C1C;border-color:#9B1C1C}
+.btn.link{background:none;border-color:transparent;color:var(--brand);text-decoration:underline}
+.btn.sm{min-height:48px;font-size:.9375rem;padding:6px 12px}
+.row{display:flex;gap:10px}.row>*{flex:1}.row>.logo,.row>.thumb:not(.lg){flex:none}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.tap{display:flex;gap:12px;align-items:center;text-align:left;width:100%;cursor:pointer}
+.thumb{width:60px;height:60px;border-radius:10px;flex:none;object-fit:cover;background:repeating-conic-gradient(var(--c1) 0 25%,var(--c2) 0 50%) 0 0/22px 22px;border:1px solid var(--line)}
+.thumb.lg{width:100%;height:190px;border-radius:var(--r)}
+.t1{--c1:#7A1E2F;--c2:#E9B949}.t2{--c1:#C6A15B;--c2:#F3E8CF}.t3{--c1:#1F4E8C;--c2:#EAF1FB}
+.grow{flex:1;min-width:0}.price{font-weight:700;color:var(--brand)}
+.badge{display:inline-block;font-size:.8125rem;font-weight:700;padding:2px 10px;border-radius:99px;border:1px solid;white-space:nowrap}
+.b-new{background:var(--warn-bg);color:var(--warn);border-color:#E3B968}.b-ok{background:var(--ok-bg);color:var(--ok);border-color:#9CCBA9}.b-info{background:var(--info-bg);color:var(--info);border-color:#A9C0E3}.b-no{background:#fff;color:#9B1C1C;border-color:#9B1C1C}
+nav.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--cream);border-top:1px solid var(--line);padding:4px 8px}
+nav.tabs button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px;font-size:.8125rem;font-weight:700;color:var(--muted);cursor:pointer;border-radius:10px;position:relative;padding:0 2px}
+nav.tabs button[aria-current=page]{color:var(--brand);background:var(--brand-t)}
+.dot{position:absolute;top:2px;left:calc(50% + 10px);min-width:20px;height:20px;border-radius:10px;background:var(--brand);color:#fff;font-size:.75rem;display:grid;place-items:center;padding:0 5px;border:2px solid var(--cream)}
+/* orb */
+.orbwrap{display:grid;place-items:center;padding:8px 0}
+.orb{width:150px;height:150px;border-radius:50%;border:0;color:#fff;cursor:pointer;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#A63A50,#7A1E2F);box-shadow:0 0 0 14px rgba(122,30,47,.14),0 0 0 30px rgba(198,161,91,.22)}
+.orb svg{width:60px;height:60px}
+.mic-lg{width:76px;height:76px;border-radius:50%;border:0;background:var(--brand);color:#fff;display:grid;place-items:center;cursor:pointer;position:relative;flex:none}
+.mic-lg svg{width:34px;height:34px}
+.listen .mic-lg::before,.listen .mic-lg::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--brand);animation:pulse 1.5s infinite}
+.listen .mic-lg::after{animation-delay:.75s}
+@keyframes pulse{from{transform:scale(1);opacity:.8}to{transform:scale(1.7);opacity:0}}
+.bars{display:inline-flex;gap:3px;align-items:center;height:18px}.bars i{width:4px;height:6px;border-radius:2px;background:var(--brand)}
+.speak .bars i,.listen .bars i{animation:bw .9s ease-in-out infinite}.bars i:nth-child(2){animation-delay:.15s}.bars i:nth-child(3){animation-delay:.3s}.bars i:nth-child(4){animation-delay:.45s}
+@keyframes bw{50%{height:18px}}
+/* assistant */
+.scrim{position:absolute;inset:0;background:rgba(43,28,0,.38);z-index:14;pointer-events:none}.scrim[hidden]{display:none}
+.asst{position:absolute;left:0;right:0;bottom:0;z-index:15;background:var(--cream);border-radius:24px 24px 0 0;padding:8px 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;box-shadow:0 -10px 30px #2B1C0040;max-height:78dvh;overflow-y:auto;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 2px;flex:none}
+#a-quick button{flex:1 1 45%}
+.asst[hidden]{display:none}
+.a-top{display:flex;justify-content:space-between;align-items:center;font-size:.8125rem;font-weight:700;color:var(--brand)}
+.a-text{font-size:1.125rem;font-weight:700;line-height:1.35}
+.a-row{display:flex;gap:10px;align-items:center}
+.a-state{flex:1;font-size:.875rem;color:var(--muted);display:flex;gap:8px;align-items:center}
+.spk{width:56px;height:56px;border-radius:50%;border:2px solid var(--brand);background:#fff;color:var(--brand);display:grid;place-items:center;cursor:pointer;flex:none}
+#a-heard{font-size:.9375rem;font-weight:600;min-height:1.4em;color:var(--info)}
+.a-type{display:flex;gap:8px}.a-type input{flex:1}.a-type button{width:auto;flex:none}
+.xbtn{background:none;border:0;color:var(--brand);font-weight:700;min-height:44px;padding:0 6px;cursor:pointer;font-size:.9375rem}
+input,textarea,select{width:100%;min-height:52px;padding:10px 14px;border:2px solid #8A7568;border-radius:12px;background:#fff;font-size:1rem}
+label{font-size:.9375rem;font-weight:700;display:block;margin-bottom:6px}
+.steps{display:flex;gap:5px}.steps i{flex:1;height:6px;border-radius:4px;background:var(--sand2);border:1px solid var(--line)}.steps i.d{background:var(--brand);border-color:var(--brand)}
+.instr{background:var(--brand);color:#fff;border-radius:var(--r);padding:14px;font-size:1.0625rem;font-weight:700;line-height:1.35}
+.fld{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--sand2)}.fld:last-child{border:0}
+.fld .k{font-size:.8125rem;color:var(--muted);font-weight:700}.fld .v{font-weight:700;overflow-wrap:anywhere}
+.chk{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;border:2px solid var(--line);color:#fff;background:#fff}
+.chk.d{background:var(--ok);border-color:var(--ok)}.chk svg{width:16px;height:16px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--sand2);padding:4px;border-radius:12px}
+.seg button{min-height:46px;border:0;border-radius:9px;background:none;font-weight:700;font-size:.875rem;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed=true],.seg button[aria-selected=true]{background:#fff;color:var(--brand);box-shadow:0 1px 3px #0003}
+.sw{display:flex;align-items:center;gap:12px;min-height:56px;width:100%;background:none;border:0;border-bottom:1px solid var(--sand2);text-align:left;cursor:pointer;padding:6px 0}
+.sw .t{flex:1}.sw b{display:block;font-size:1rem}
+.sw .tg{width:52px;height:30px;border-radius:15px;background:#8A7568;position:relative;flex:none}
+.sw .tg::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
+.sw[aria-checked=true] .tg{background:var(--ok)}.sw[aria-checked=true] .tg::after{left:25px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:48px;padding:8px 16px;border-radius:99px;border:2px solid var(--line);background:#fff;font-weight:700;cursor:pointer;font-size:.9375rem}
+.chip[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.track{display:flex;justify-content:space-between;position:relative}
+.track::before{content:"";position:absolute;top:14px;left:12%;right:12%;height:3px;background:var(--line)}
+.track div{flex:1;text-align:center;font-size:.75rem;font-weight:700;position:relative;color:var(--muted)}
+.track .chk{margin:0 auto 4px}.track .on{color:var(--brand)}
+.ov{position:fixed;inset:0;background:#2B1C0099;display:none;align-items:flex-end;justify-content:center;z-index:20}.ov.on{display:flex}
+.sheet{background:var(--cream);width:min(100%,430px);border-radius:22px 22px 0 0;padding:20px 16px 24px;display:flex;flex-direction:column;gap:12px;max-height:88dvh;overflow:auto}
+#toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:.9375rem;font-weight:600;z-index:30;display:none;max-width:90%;text-align:center}
+.empty{text-align:center;padding:28px 12px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.empty .ic{width:76px;height:76px;border-radius:50%;background:var(--sand2);display:grid;place-items:center;color:var(--brand)}
+.spin{width:64px;height:64px;border-radius:50%;border:7px solid var(--sand2);border-top-color:var(--brand);animation:sp 1s linear infinite;margin:auto}@keyframes sp{to{transform:rotate(360deg)}}
+body.rm *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div id="main"></div>
+  <div class="scrim" id="scrim" hidden></div>
+  <section class="asst" id="asst" hidden role="dialog" aria-label="Voice assistant"><div class="grab" aria-hidden="true"></div>
+    <div class="a-top"><span id="a-step"></span><button class="xbtn" onclick="closeAsst()" id="a-close">Close</button></div>
+    <p class="a-text" id="a-text" aria-live="polite"></p>
+    <div id="a-heard" role="status"></div>
+    <div class="a-row" id="a-row"><button class="spk" id="a-spk" onclick="hearAgain()" aria-label="Hear it again"></button><div class="a-state"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="a-state"></span></div><button class="mic-lg" id="a-mic" onclick="listen()" aria-label="Speak"></button></div>
+    <div class="a-type" id="a-type"><input id="a-in" aria-label="Type your answer" autocomplete="off"><button class="btn sm" id="a-send" onclick="sendTyped()"></button></div>
+    <div class="row" id="a-quick" style="flex-wrap:wrap"></div>
+  </section>
+  <nav class="tabs" id="nav" aria-label="Main"></nav>
+</div>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------- icons ---------- */
+const P={back:'<path d="M15 18l-6-6 6-6"/>',mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',img:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/>',check:'<path d="M5 13l4 4L19 7"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',share:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-4M8.2 13l7.6 4"/>',home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',box:'<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',plus:'<path d="M12 5v14M5 12h14"/>',bell:'<path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/>',shop:'<path d="M4 9l1-5h14l1 5M4 9a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0A2.7 2.7 0 0020 9M5 12v8h14v-8"/>',vol:'<path d="M4 9v6h4l5 4V5L8 9zM17 8a5 5 0 010 8"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>',send:'<path d="M4 12l16-8-6 16-3-7z"/>',bag:'<path d="M5 8h14l-1 12H6zM9 8a3 3 0 016 0"/>'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+const $=s=>document.getElementById(s.replace('#',''));
+
+/* ---------- settings ---------- */
+const DEF={lang:'pcm',size:1,hc:false,voice:true,auto:true,rate:.9,rm:false,nOrder:true,nRead:true,nDeliv:true,deliv:'Pickup',area:'Yaba, Lagos',shop:"Comfort's Fabrics",phone:'0800 000 0001'};
+let S={...DEF};try{Object.assign(S,JSON.parse(localStorage.getItem('tts')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('tts',JSON.stringify(S))}catch(e){}};
+const LANGS={en:{n:'English',rec:'en-NG',tts:'en-NG'},pcm:{n:'Pidgin',rec:'en-NG',tts:'en-NG'},yo:{n:'Yorùbá',rec:'yo-NG',tts:'yo-NG'},ig:{n:'Igbo',rec:'ig-NG',tts:'ig-NG'},ha:{n:'Hausa',rec:'ha-NG',tts:'ha-NG'}};
+
+/* ---------- words (sample wording: verify with native speakers) ---------- */
+const NW={zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+const O='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '),T=',,twenty,thirty,forty,fifty,sixty,seventy,eighty,ninety'.split(',');
+const W=n=>n<20?O[n]:n<100?T[n/10|0]+(n%10?'-'+O[n%10]:''):n<1000?O[n/100|0]+' hundred'+(n%100?' and '+W(n%100):''):W(n/1000|0)+' thousand'+(n%1000?' '+W(n%1000):'');
+function num(t){t=t.toLowerCase().replace(/[₦,]/g,'');const m=t.match(/(\d+(?:\.\d+)?)\s*(k|thousand)?/);if(m)return Math.round(+m[1]*(m[2]?1000:1));let tot=0,cur=0,f=0;for(const w of t.replace(/-/g,' ').split(/\s+/)){if(w in NW){cur+=NW[w];f=1}else if(w==='hundred'){cur=(cur||1)*100;f=1}else if(w==='thousand'){tot+=(cur||1)*1000;cur=0;f=1}}return f?tot+cur:NaN}
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[.,!?']/g,' ');
+const YES=/\b(yes|yeah|yep|correct|proceed|ok|okay|sure|accept|ready|packed|done|received|publish|post|beeni|ee|eh|ehn|daidai|e correct)\b/,NO=/\b(no|nope|wrong|again|change|decline|not|rara|mba|canja|yipada|gbanwee)\b/,SKIP=/\b(skip|later|fo o|hapu|tsallake)\b/;
+const yn=t=>{const n=norm(t);return NO.test(n)?'no':YES.test(n)?'yes':SKIP.test(n)?'skip':''};
+
+const en={n:'English',home:'Home',products:'Products',orders:'Orders',profile:'Profile',tap:'Tap the big button and tell us what you want to do.',try:'Try saying: “Add product”, “My orders”, “Profile”',addT:'Add a product',addS:'Photo, then voice or typing',shopT:'My Shop',shopS:'See what customers see',ordT:'My orders',ordS:'Listen to and prepare orders',assist:'Voice assistant',yes:'Yes',no:'No',skip:'Skip',again:'Say again',pub:'Yes, publish',change:'Change',hear:'Hear it again',speak:'Speak',send:'Send',type:'Or type here',close:'Close',
+step:(n,t)=>`Step ${n} of ${t}`,idle:'Tap the microphone to speak',listening:'Listening… speak now',speaking:'Speaking…',
+f:{name:'Name',price:'Price',qty:'How many',desc:'Details'},
+q:{name:'What is the name of your product?',price:'How much is it? Say the price in naira.',qty:'How many do you have?',desc:'Anything else customers should know? Say it, or say skip.'},
+heard:t=>`I heard: ${t}. Is that correct?`,
+review:p=>`You are selling ${p.name} for ${W(p.price)} naira. You have ${W(p.qty)}. Is this correct? Say yes to publish, or say change.`,
+changeQ:'What do you want to change? Name, price, how many, or details?',photo:'First, take a picture or choose one from your gallery.',cmd:'What do you want to do? Say add product, my orders, or profile.',
+publishing:'Publishing your product…',done:'Your product is now listed. Do you want to add another one, or see your orders?',huh:'Sorry, I did not hear that. Please say it again, or type it.',noMic:'The microphone is blocked. Please type your answer.',langSet:'Language changed to English.',
+oNew:o=>`New order. ${W(o.qty)} ${o.item}, ${W(o.total)} naira. Do you want to accept this order? Say yes or no.`,oPack:'Order accepted. Now pack the item. Is it packed and ready? Say yes when ready.',oSent:'Good. Hand it over to the customer. Has the customer received it? Say yes when done.',oDone:o=>`Well done. This order is complete. You earned ${W(o.total)} naira.`,oNo:'Okay. This order is declined.',alert:o=>`New order! Someone wants ${W(o.qty)} ${o.item}. Total ${W(o.total)} naira.`,
+accept:'Yes, accept',packed:'Yes, packed',recv:'Yes, received'};
+const X={en,
+pcm:{...en,n:'Pidgin',orders:'Orders',tap:'Tap the big button and tell us wetin you wan do.',try:'Try talk: “Add product”, “My orders”, “Profile”',addS:'Photo, then talk or type',shopS:'See wetin customer dey see',ordS:'Listen and prepare orders',assist:'Voice helper',again:'Talk again',pub:'Yes, post am',change:'Change am',hear:'Hear am again',speak:'Talk',idle:'Tap the mic to talk',listening:'I dey listen… talk now',speaking:'I dey talk…',f:{name:'Name',price:'Price',qty:'How many',desc:'Details'},
+q:{name:'Wetin be the name of the thing?',price:'How much you dey sell am? Talk the price for naira.',qty:'How many you get?',desc:'Anything else wey customer suppose know? Talk am, or talk skip.'},
+heard:t=>`I hear say: ${t}. E correct?`,review:p=>`You wan sell ${p.name} for ${W(p.price)} naira. You get ${W(p.qty)}. E correct? Talk yes make I post am, or talk change.`,changeQ:'Wetin you wan change? Name, price, how many, or details?',photo:'First, snap picture or pick one from your gallery.',cmd:'Wetin you wan do? Talk add product, my orders, or profile.',publishing:'I dey post your product…',done:'Your product don dey for shop. You wan add another one, or see orders?',huh:'I no hear you well. Abeg talk again, or type am.',noMic:'Mic dey blocked. Abeg type your answer.',langSet:'Language don change to Pidgin.',
+oNew:o=>`New order! ${W(o.qty)} ${o.item}, ${W(o.total)} naira. You wan accept am? Talk yes or no.`,oPack:'You don accept am. Now pack the thing. E don ready? Talk yes when e ready.',oSent:'Correct. Give customer. Customer don collect am? Talk yes when e done.',oDone:o=>`Well done. This order don finish. You make ${W(o.total)} naira.`,oNo:'Okay. You don reject this order.',alert:o=>`New order! Person wan buy ${W(o.qty)} ${o.item}. Total na ${W(o.total)} naira.`,accept:'Yes, accept am',packed:'Yes, e ready',recv:'Yes, e don reach'},
+yo:{...en,n:'Yorùbá',home:'Ilé',products:'Ọjà',orders:'Ìbéèrè',profile:'Àkọọ́lẹ̀',tap:'Tẹ bọ́tìnì ńlá, kí o sì sọ ohun tí o fẹ́ ṣe.',try:'Sọ pé: “Fi ọjà kún”, “Àwọn ìbéèrè mi”',addT:'Fi ọjà kún',addS:'Fọ́tò, lẹ́yìn náà ohùn tàbí kíkọ',ordT:'Àwọn ìbéèrè mi',shopT:'Ṣọ́ọ̀bù mi',ordS:'Gbọ́ kí o sì ṣètò àwọn ìbéèrè',shopS:'Wo ohun tí àwọn oníbàárà ń rí',yes:'Bẹ́ẹ̀ni',no:'Rárá',skip:'Fò ó',again:'Tún sọ',pub:'Bẹ́ẹ̀ni, tẹ̀ ẹ́ jáde',change:'Yípadà',hear:'Gbọ́ rẹ̀ padà',speak:'Sọ̀rọ̀',send:'Fi ránṣẹ́',type:'Tàbí kọ ọ́ síbí',close:'Ti',assist:'Olùrànlọ́wọ́ ohùn',idle:'Tẹ ẹ̀rọ ohùn láti sọ̀rọ̀',listening:'Mò ń gbọ́… sọ̀rọ̀ báyìí',speaking:'Mò ń sọ̀rọ̀…',step:(n,t)=>`Ìgbésẹ̀ ${n} nínú ${t}`,f:{name:'Orúkọ',price:'Owó',qty:'Iye',desc:'Àpèjúwe'},
+q:{name:'Kí ni orúkọ ọjà rẹ?',price:'Èló ni? Sọ owó náírà.',qty:'Mélòó ni o ní?',desc:'Ṣé ohun míràn wà tí àwọn oníbàárà gbọ́dọ̀ mọ̀? Sọ ọ́, tàbí sọ pé fò ó.'},
+heard:t=>`Mo gbọ́: ${t}. Ṣé ó tọ́?`,review:p=>`O fẹ́ ta ${p.name} ní ${p.price} náírà. O ní ${p.qty}. Ṣé ó tọ́? Sọ bẹ́ẹ̀ni láti tẹ̀ ẹ́ jáde, tàbí sọ pé yípadà.`,changeQ:'Kí ni o fẹ́ yí padà? Orúkọ, owó, iye, tàbí àpèjúwe?',photo:'Àkọ́kọ́, yá fọ́tò tàbí yan ọ̀kan.',cmd:'Kí ni o fẹ́ ṣe? Sọ pé fi ọjà kún, àwọn ìbéèrè mi, tàbí àkọọ́lẹ̀ mi.',publishing:'À ń tẹ ọjà rẹ jáde…',done:'A ti fi ọjà rẹ sí ṣọ́ọ̀bù. Ṣé o fẹ́ fi òmíràn kún un, tàbí wo àwọn ìbéèrè?',huh:'Mi ò gbọ́ dáadáa. Jọ̀wọ́ tún sọ tàbí kọ ọ́.',noMic:'A ti dí ẹ̀rọ ohùn. Jọ̀wọ́ kọ ìdáhùn rẹ.',langSet:'A ti yí èdè padà sí Yorùbá.',
+oNew:o=>`Ìbéèrè tuntun. ${o.qty} ${o.item}, ${o.total} náírà. Ṣé o fẹ́ gbà á? Sọ bẹ́ẹ̀ni tàbí rárá.`,oPack:'O ti gbà á. Di ọjà náà. Ṣé ó ti ṣetán? Sọ bẹ́ẹ̀ni nígbà tó bá ṣetán.',oSent:'Ó dára. Fún oníbàárà. Ṣé oníbàárà ti gbà á? Sọ bẹ́ẹ̀ni nígbà tó bá parí.',oDone:o=>`O ṣeun. Ìbéèrè yìí ti parí. O gbà ${o.total} náírà.`,oNo:'Ó dára. O ti kọ ìbéèrè yìí.',alert:o=>`Ìbéèrè tuntun! Ẹnìkan fẹ́ ra ${o.qty} ${o.item}. Gbogbo rẹ̀ jẹ́ ${o.total} náírà.`,accept:'Bẹ́ẹ̀ni, gbà á',packed:'Bẹ́ẹ̀ni, ó ṣetán',recv:'Bẹ́ẹ̀ni, ó ti gbà á'},
+ig:{...en,n:'Igbo',home:'Ụlọ',products:'Ngwaahịa',orders:'Iwu',profile:'Profaịlụ',tap:'pịa nnukwu bọtịnụ ma gwa anyị ihe ị chọrọ ime.',try:'Sị: “Tinye ngwaahịa”, “Iwu m”',addT:'Tinye ngwaahịa',addS:'Foto, mgbe ahụ olu ma ọ bụ ide',ordT:'Iwu m',shopT:'Ụlọ ahịa m',ordS:'Gee ntị ma kwado iwu',shopS:'Hụ ihe ndị ahịa na-ahụ',yes:'Ee',no:'Mba',skip:'Hapụ',again:'Kwuo ọzọ',pub:'Ee, bipụta',change:'Gbanwee',hear:'Gee ya ọzọ',speak:'Kwuo',send:'Zipu',type:'Ma ọ bụ dee ebe a',close:'Mechie',assist:'Onye enyemaka olu',idle:'Pịa mikrofon ka ị kwuo',listening:'Ana m ege ntị… kwuo ugbu a',speaking:'Ana m ekwu…',step:(n,t)=>`Nzọụkwụ ${n} n'ime ${t}`,f:{name:'Aha',price:'Ọnụ ahịa',qty:'Ọnụọgụ',desc:'Nkọwa'},
+q:{name:'Gịnị bụ aha ngwaahịa gị?',price:'Ole ka ọ dị? Sị ọnụ ahịa n’naịra.',qty:'Ole ka ị nwere?',desc:'Ọ dị ihe ọzọ ndị ahịa kwesịrị ịmara? Kwuo ya, ma ọ bụ sị hapụ.'},
+heard:t=>`Anụrụ m: ${t}. Ọ ziri ezi?`,review:p=>`Ị chọrọ ire ${p.name} na ₦${p.price}. Ị nwere ${p.qty}. Ọ ziri ezi? Sị ee ka m bipụta ya, ma ọ bụ sị gbanwee.`,changeQ:'Gịnị ka ị chọrọ ịgbanwe? Aha, ọnụ ahịa, ọnụọgụ, ma ọ bụ nkọwa?',photo:'Buru ụzọ see foto ma ọ bụ họrọ otu.',cmd:'Gịnị ka ị chọrọ ime? Sị tinye ngwaahịa, iwu m, ma ọ bụ profaịlụ m.',publishing:'Ana m ebipụta ngwaahịa gị…',done:'Edoziri ngwaahịa gị n’ụlọ ahịa. Ị chọrọ itinye ọzọ, ma ọ bụ ịlele iwu?',huh:'Anụghị m nke ọma. Biko kwuo ọzọ ma ọ bụ dee ya.',noMic:'Mikrofon emechiri. Biko dee azịza gị.',langSet:'Agbanweela asụsụ gaa Igbo.',
+oNew:o=>`Iwu ọhụrụ. ${o.qty} ${o.item}, ₦${o.total}. Ị chọrọ ịnabata ya? Sị ee ma ọ bụ mba.`,oPack:'Anabatala iwu. Kwakọba ihe ahụ. Ọ dị njikere? Sị ee mgbe ọ dị njikere.',oSent:'Ọ dị mma. Nyefee onye ahịa. Onye ahịa natara ya? Sị ee mgbe ọ gwụrụ.',oDone:o=>`Ọ dị mma. Iwu a gwụchara. Ị nwetara ₦${o.total}.`,oNo:'Ọ dị mma. Jụrụ iwu a.',alert:o=>`Iwu ọhụrụ! Onye chọrọ ịzụta ${o.qty} ${o.item}. Ngụkọta ₦${o.total}.`,accept:'Ee, nabata',packed:'Ee, ọ dị njikere',recv:'Ee, o nwetara'},
+ha:{...en,n:'Hausa',home:'Gida',products:'Kaya',orders:'Oda',profile:'Bayani',tap:'Danna babban maɓallin ka gaya mana abin da kake so ka yi.',try:'Ka ce: “Ƙara kaya”, “Odata”',addT:'Ƙara kaya',addS:'Hoto, sannan murya ko rubutu',ordT:'Odata',shopT:'Shagona',ordS:'Saurara ka shirya oda',shopS:'Duba abin da abokan ciniki ke gani',yes:'Eh',no:'A’a',skip:'Tsallake',again:'Sake faɗa',pub:'Eh, wallafa',change:'Canja',hear:'Sake saurara',speak:'Yi magana',send:'Aika',type:'Ko ka rubuta nan',close:'Rufe',assist:'Mai taimakon murya',idle:'Danna makirufo don magana',listening:'Ina saurare… yi magana yanzu',speaking:'Ina magana…',step:(n,t)=>`Mataki na ${n} cikin ${t}`,f:{name:'Suna',price:'Farashi',qty:'Adadi',desc:'Bayani'},
+q:{name:'Mene ne sunan kayanka?',price:'Nawa ne? Faɗi farashi da naira.',qty:'Guda nawa kake da su?',desc:'Akwai wani abu da abokan ciniki ya kamata su sani? Faɗa, ko ka ce tsallake.'},
+heard:t=>`Na ji: ${t}. Daidai ne?`,review:p=>`Kana sayar da ${p.name} a naira ${p.price}. Kana da ${p.qty}. Daidai ne? Ka ce eh don a wallafa, ko ka ce canja.`,changeQ:'Me kake so ka canja? Suna, farashi, adadi, ko bayani?',photo:'Da farko, ɗauki hoto ko ka zaɓi ɗaya.',cmd:'Me kake so ka yi? Ka ce ƙara kaya, odata, ko bayanina.',publishing:'Ana wallafa kayanka…',done:'An saka kayanka a shago. Kana so ka ƙara wani, ko ka duba oda?',huh:'Ban ji ba da kyau. Don Allah sake faɗa ko rubuta.',noMic:'An toshe makirufo. Don Allah rubuta amsarka.',langSet:'An canja harshe zuwa Hausa.',
+oNew:o=>`Sabon oda. ${o.qty} ${o.item}, naira ${o.total}. Kana so ka karɓa? Ka ce eh ko a’a.`,oPack:'An karɓi oda. Yanzu shirya kayan. Sun shirya? Ka ce eh idan sun shirya.',oSent:'To. Ba abokin ciniki. Ya karɓa? Ka ce eh idan an gama.',oDone:o=>`Madalla. An gama wannan oda. Ka samu naira ${o.total}.`,oNo:'To. Ka ƙi wannan oda.',alert:o=>`Sabon oda! Wani yana son ${o.qty} ${o.item}. Jimla naira ${o.total}.`,accept:'Eh, karɓa',packed:'Eh, ya shirya',recv:'Eh, ya karɓa'}};
+let L=X[S.lang];
+
+/* ---------- data ---------- */
+let products=[{id:1,name:'Groundnut oil (1 litre)',price:2000,qty:10,desc:'Pure groundnut oil. Message to order.',t:'t2'}];
+let orders=[{id:1,item:'Ankara wrapper',qty:2,total:12000,date:'Today, 9:15 am',status:'New',t:'t1'},{id:2,item:'Braiding service',qty:1,total:3500,date:'Today, 8:40 am',status:'Accepted',t:'t3'},{id:3,item:'Groundnut oil (1 litre)',qty:3,total:6000,date:'Yesterday',status:'Delivered',t:'t2'}];
+let D={},step='photo',editOne=null,editId=null,V='home',stack=[],ot='New',curO=null,curP=null,A=null,tok=0,rec=null,sim=0;
+const STEPS=['photo','name','price','qty','desc','review'];
+const naira=n=>'₦'+Number(n).toLocaleString('en-NG');
+const th=(p,c='')=>p.img?`<img class="thumb ${c}" src="${p.img}" alt="Product photo">`:`<div class="thumb ${c} ${p.t||'t1'}" role="img" aria-label="Product photo"></div>`;
+
+/* ---------- voice engine ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,TTS='speechSynthesis' in window;
+function setState(s){const a=$('#asst');a.classList.remove('listen','speak');if(s!=='idle')a.classList.add(s);$('#a-state').textContent=s==='listen'?L.listening:s==='speak'?L.speaking:L.idle}
+function say(text,cb){const my=++tok;stopRec();try{TTS&&speechSynthesis.cancel()}catch(e){}
+ if(!S.voice||!TTS){setState('idle');cb&&setTimeout(()=>my===tok&&cb(),400);return}
+ setState('speak');let done=0;const fin=()=>{if(done||my!==tok)return;done=1;clearTimeout(ft);setState('idle');cb&&cb()};
+ const u=new SpeechSynthesisUtterance(text);u.lang=LANGS[S.lang].tts;u.rate=S.rate;u.onend=fin;u.onerror=fin;const ft=setTimeout(fin,Math.max(3500,text.length*95/S.rate));speechSynthesis.speak(u)}
+function stopRec(){if(rec){const r=rec;rec=null;try{r.abort()}catch(e){}}}
+function msg(t){$('#a-heard').textContent=t}
+function listen(){if(!A)return;if(!SR){msg(L.noMic+' (Voice listening is not supported in this browser.)');$('#a-in').focus();return}
+ tok++;try{TTS&&speechSynthesis.cancel()}catch(e){}stopRec();const r=new SR();r.lang=LANGS[S.lang].rec;r.interimResults=false;let got=0;
+ r.onresult=e=>{got=1;handle(e.results[0][0].transcript)};
+ r.onerror=e=>{got=1;msg(e.error==='not-allowed'||e.error==='service-not-allowed'?L.noMic:L.huh)};
+ r.onend=()=>{if(rec===r){rec=null;if(!got)msg(L.huh)}setState('idle')};
+ rec=r;setState('listen');msg('');try{r.start()}catch(e){setState('idle')}}
+function handle(t){msg('“'+t+'”');const a=A;if(a.onInput(t)===false){say(L.huh,()=>A===a&&S.auto&&SR&&listen())}}
+function sendTyped(){const v=$('#a-in').value.trim();if(v&&A){$('#a-in').value='';handle(v)}}
+function ask(o){A=o;const a=$('#asst');a.hidden=false;$('#scrim').hidden=false;$('#a-step').textContent=o.step||L.assist;$('#a-text').textContent=o.text;msg('');
+ $('#a-row').querySelector('.a-state').style.visibility=o.noInput?'visible':'visible';$('#a-mic').style.display=o.noInput?'none':'grid';$('#a-type').hidden=!!o.noInput;
+ $('#a-quick').innerHTML=(o.quick||[]).map((q,i)=>`<button class="btn sec sm"  onclick="quick(${i})">${q.l}</button>`).join('');
+ $('#a-spk').innerHTML=ic('vol');$('#a-mic').innerHTML=ic('mic');$('#a-mic').setAttribute('aria-label',L.speak);$('#a-spk').setAttribute('aria-label',L.hear);$('#a-in').placeholder=L.type;$('#a-send').textContent=L.send;$('#a-close').textContent=L.close;syncSheet();
+ say(o.text,()=>{if(A===o&&S.auto&&SR&&!o.noInput&&S.voice)listen()})}
+function quick(i){const a=A;stopAll();a.quick[i].f()}
+function hearAgain(){A&&say(A.text,()=>{})}
+function stopAll(){tok++;stopRec();try{TTS&&speechSynthesis.cancel()}catch(e){}}
+function syncSheet(){requestAnimationFrame(()=>{const a=$('#asst');$('#main').style.paddingBottom=a.hidden?'0':(a.offsetHeight+8)+'px'})}
+function closeAsst(){stopAll();A=null;$('#asst').hidden=true;$('#scrim').hidden=true;syncSheet()}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2600)}
+function sheet(h){$('#sheet').innerHTML=h;$('#ov').classList.add('on');const b=$('#sheet').querySelector('button');b&&b.focus()}
+function shut(){$('#ov').classList.remove('on')}
+
+/* ---------- navigation ---------- */
+function go(v,push=true){closeAsst();if(push&&v!==V)stack.push(V);V=v;render();$('#main').scrollTop=0;const h=$('#main').querySelector('h1,h2');h&&(h.tabIndex=-1,h.focus({preventScroll:true}))}
+function back(){go(stack.pop()||'home',false)}
+function tabGo(v){stack=[];go(v,false)}
+const hd=(t,b=true)=>`<header class="bar">${b?`<button class="back" aria-label="Go back" onclick="back()">${ic('back')}</button>`:`<span class="logo">${ic('mic')}</span>`}<h1>${t}</h1></header>`;
+function renderNav(){const nn=orders.filter(o=>o.status==='New').length;const grp={home:['home'],products:['products','add','done','product','shop'],orders:['orders','order'],profile:['profile']};const cur=Object.keys(grp).find(k=>grp[k].includes(V));
+ $('#nav').innerHTML=[['home',L.home,'home'],['products',L.products,'box'],['orders',L.orders,'bag'],['profile',L.profile,'user']].map(([k,l,i])=>`<button ${cur==k?'aria-current="page"':''} onclick="tabGo('${k}')">${ic(i)}${l}${k==='orders'&&nn?`<span class="dot" aria-label="${nn} new orders">${nn}</span>`:''}</button>`).join('')}
+function prefs(){document.documentElement.style.setProperty('--ts',S.size);document.body.classList.toggle('hc',S.hc);document.body.classList.toggle('rm',S.rm);document.documentElement.lang=S.lang==='pcm'?'en':S.lang}
+function render(){L=X[S.lang];prefs();$('#main').innerHTML=VIEW[V]();renderNav()}
+
+/* ---------- components ---------- */
+const pc=p=>`<button class="card tap" onclick="curP=products.find(x=>x.id==${p.id});go('product')">${th(p)}<span class="grow"><b>${p.name}</b><br><span class="price">${naira(p.price)}</span> <span class="small">· ${p.qty}</span></span><span class="badge b-ok">Live</span></button>`;
+const BC={New:'b-new',Accepted:'b-info',Packed:'b-info',Delivered:'b-ok',Declined:'b-no'};
+const oc=o=>`<button class="card tap" onclick="openOrder(${o.id})">${th(o)}<span class="grow"><b>${o.item}</b><br><span class="small">${o.qty} × · ${naira(o.total)}<br>${o.date}</span></span><span class="badge ${BC[o.status]}">${o.status}</span></button>`;
+const sw=(k,t,s)=>`<button class="sw" role="switch" aria-checked="${S[k]}" onclick="set('${k}',!S.${k})"><span class="t"><b>${t}</b><span class="small">${s}</span></span><span class="tg"></span></button>`;
+const seg=(k,opts)=>`<div class="seg" role="group">${opts.map(([v,l])=>`<button aria-pressed="${S[k]===v}" onclick="set('${k}',${typeof v==='string'?`'${v}'`:v})">${l}</button>`).join('')}</div>`;
+const steps=n=>`<div class="steps" role="img" aria-label="${L.step(n+1,6)}">${STEPS.map((_,i)=>`<i class="${i<=n?'d':''}"></i>`).join('')}</div>`;
+
+const VIEW={
+home(){const nn=orders.filter(o=>o.status==='New').length;return `<header class="bar"><span class="logo">${ic('mic')}</span><h1>Talk-to-Sell</h1><button class="btn sec sm" style="width:auto" onclick="tabGo('profile')" aria-label="Change language">${LANGS[S.lang].n}</button></header>
+<div class="pad"><div class="c"><h2 style="font-size:1.5rem">${S.shop}</h2><p class="sub" style="margin-top:6px">${L.tap}</p></div>
+<div class="orbwrap"><button class="orb" onclick="voiceCmd()" aria-label="${L.speak}">${ic('mic')}</button></div>
+<p class="small c">${L.try}</p>
+<div class="card row c" style="gap:0"><div><b style="font-size:1.25rem">${products.length}</b><div class="small">${L.products}</div></div><div><b style="font-size:1.25rem">${nn}</b><div class="small">New orders</div></div><div><b style="font-size:1.25rem">${LANGS[S.lang].n}</b><div class="small">Language</div></div></div>
+<button class="card tap" onclick="startAdd()"><span class="logo" style="width:48px;height:48px">${ic('cam')}</span><span class="grow"><b>${L.addT||'Add a product'}</b><br><span class="sub">${L.addS}</span></span></button>
+<button class="card tap" onclick="go('shop')"><span class="logo" style="width:48px;height:48px;background:var(--sand2);color:var(--brand)">${ic('shop')}</span><span class="grow"><b>${L.shopT}</b><br><span class="sub">${L.shopS}</span></span></button>
+<button class="card tap" onclick="tabGo('orders')"><span class="logo" style="width:48px;height:48px;background:var(--sand2);color:var(--brand)">${ic('bag')}</span><span class="grow"><b>${L.ordT}</b><br><span class="sub">${L.ordS}</span></span></button>
+<button class="btn link" onclick="newOrder()">Demo: simulate a new customer order</button></div>`},
+products(){return hd(L.products,false)+`<div class="pad">${products.length?products.map(pc).join(''):`<div class="empty"><div class="ic">${ic('box')}</div><h2>No products yet</h2><p class="sub">Add your first product with your voice.</p></div>`}<button class="btn" onclick="startAdd()">${ic('plus')} ${L.addT}</button></div>`},
+orders(){const l=orders.filter(o=>ot==='All'||(ot==='New'&&o.status==='New')||(ot==='Done'&&(o.status==='Delivered'||o.status==='Declined')));
+ return hd(L.orders,false)+`<div class="pad"><div class="seg" role="tablist">${[['New','New Orders'],['All','All Orders'],['Done','Completed']].map(([k,t])=>`<button role="tab" aria-selected="${ot===k}" onclick="ot='${k}';render()">${t}</button>`).join('')}</div>${l.length?l.map(oc).join(''):`<div class="empty"><div class="ic">${ic('bag')}</div><h2>No orders here</h2><p class="sub">New orders will appear here and be read aloud.</p></div>`}</div>`},
+add(){const i=STEPS.indexOf(step);const rows=['name','price','qty','desc'].map(f=>{const v=D[f];return `<div class="fld"><span class="chk ${v?'d':''}">${v?ic('check'):''}</span><span class="grow"><span class="k">${L.f[f]}</span><div class="v">${v?(f==='price'?naira(v):v):'—'}</div></span>${v&&step!=='photo'?`<button class="xbtn" onclick="editOne='${f}';askField('${f}')" aria-label="${L.change} ${L.f[f]}">${ic('edit')}</button>`:''}</div>`}).join('');
+ return hd(editId?'Edit product':L.addT||'Add a product')+`<div class="pad">${steps(i)}<div class="instr" aria-live="polite">${L.step(i+1,6)} · ${step==='photo'?L.photo:step==='review'?L.review(D):L.q[step]||''}</div>
+ ${step==='photo'?`<button class="btn" onclick="pick(1)">${ic('cam')} Take a Photo</button><button class="btn sec" onclick="pick(0)">${ic('img')} Choose from Gallery</button><button class="btn link" onclick="gotPhoto(null)">Use a sample picture</button><input id="file" type="file" accept="image/*" hidden onchange="fileIn(this)">`:`<div class="card" style="display:flex;flex-direction:column;gap:6px">${th(D,'lg')}${rows}</div>`}</div>`},
+done(){return hd('Published',false)+`<div class="pad c"><div class="chk d" style="width:80px;height:80px;margin:8px auto">${ic('check').replace('class="i"','class="i" style="width:44px;height:44px"')}</div><h2>Your product is now listed!</h2><p class="sub">Customers can now see your product and contact you to order.</p>${pc(products[0])}
+<button class="btn" onclick="curP=products[0];go('product')">View Product</button><button class="btn sec" onclick="shareIt()">${ic('share')} Share My Product</button><div class="row"><button class="btn sec" onclick="startAdd()">Add Another</button><button class="btn sec" onclick="tabGo('home')">My Shop</button></div></div>`},
+product(){const p=curP;return hd('Product details')+`<div class="pad">${th(p,'lg')}<div><h2>${p.name}</h2><div class="price" style="font-size:1.25rem">${naira(p.price)}</div></div><div class="card"><b>Quantity:</b> ${p.qty} &nbsp; <span class="badge b-ok">Live</span><p style="margin-top:8px">${p.desc||''}</p></div>
+<button class="btn" onclick="shareIt()">${ic('share')} Share</button><div class="row"><button class="btn sec" onclick="startAdd(${p.id})">${ic('edit')} Edit</button><button class="btn danger" onclick="delAsk()">${ic('trash')} Delete</button></div></div>`},
+shop(){return hd(L.shopT)+`<div class="pad"><p class="sub">This is what customers see.</p><div class="card c"><h2>${S.shop}</h2><p class="small">${S.area} · ${S.phone}</p></div>${products.map(p=>`<div class="card tap">${th(p)}<span class="grow"><b>${p.name}</b><br><span class="price">${naira(p.price)}</span></span></div>`).join('')||'<div class="empty"><p>No products yet.</p></div>'}<button class="btn" onclick="shareIt()">${ic('share')} Share my shop</button></div>`},
+order(){const o=curO,ST=['New','Accepted','Packed','Delivered'],i=ST.indexOf(o.status);return hd('Order')+`<div class="pad"><div class="row" style="align-items:center">${th(o)}<div class="grow"><h2>${o.item}</h2><span class="badge ${BC[o.status]}">${o.status}</span></div></div>
+<div class="card"><div class="track" role="img" aria-label="Order progress: ${o.status}">${ST.map((s,k)=>`<div class="${k<=i?'on':''}"><span class="chk ${k<=i?'d':''}">${k<=i?ic('check'):''}</span>${s}</div>`).join('')}</div></div>
+<div class="card"><b>${o.qty} ×</b> ${o.item}<br><span class="price">${naira(o.total)}</span> · <span class="small">${o.date} · ${S.deliv}</span></div>
+${o.status==='Delivered'||o.status==='Declined'?'':`<div class="instr">${o.status==='New'?L.oNew(o):o.status==='Accepted'?L.oPack:L.oSent}</div>`}
+<button class="btn sec" onclick="orderGuide(curO)">${ic('vol')} ${L.hear}</button></div>`},
+profile(){return hd(L.profile,false)+`<div class="pad">
+<div class="card row" style="align-items:center"><span class="logo" style="width:56px;height:56px;background:var(--gold);color:var(--ink);font-weight:800;font-size:1.25rem">C</span><div class="grow"><b>${S.shop}</b><div class="small">${S.phone}</div></div></div>
+<div class="card"><h3>Language · Èdè · Asụsụ · Harshe</h3><p class="small" style="margin:4px 0 10px">Voice and text both change.</p><div class="chips" role="group">${Object.entries(LANGS).map(([k,v])=>`<button class="chip" aria-pressed="${S.lang===k}" onclick="setLang('${k}')">${v.n}</button>`).join('')}</div></div>
+<div class="card"><h3>Voice and accessibility</h3><div style="margin:10px 0"><label>Text size</label>${seg('size',[[1,'Normal'],[1.15,'Large'],[1.3,'Extra large']])}</div><div style="margin-bottom:6px"><label>Voice speed</label>${seg('rate',[[.7,'Slow'],[.9,'Normal'],[1.1,'Fast']])}</div>
+${sw('voice','Speak instructions aloud','The app reads each step to you')}${sw('auto','Listen after each question','Microphone opens by itself')}${sw('hc','High contrast','Darker text and stronger borders')}${sw('rm','Reduce motion','Stop animations')}
+<div class="row" style="margin-top:12px"><button class="btn sec sm" onclick="testSound()">${ic('vol')} Test sound</button><button class="btn sec sm" onclick="testMic()">${ic('mic')} Record 5 seconds</button></div><div id="mt" class="small" role="status" style="margin-top:6px"></div><audio id="pl" controls hidden style="width:100%;margin-top:6px"></audio></div>
+<div class="card"><h3>Notifications</h3>${sw('nOrder','New order alerts','Show a notice when an order arrives')}${sw('nRead','Read new orders aloud','Hear the order without reading')}${sw('nDeliv','Delivery updates','Know when an order is delivered')}</div>
+<div class="card"><h3>Delivery</h3><div style="margin:10px 0">${seg('deliv',[['Pickup','Pickup'],['I deliver','I deliver'],['Rider','Rider']])}</div><label for="ar">Delivery area</label><input id="ar" value="${S.area}" onchange="set('area',this.value,1)"></div>
+<div class="card"><h3>Shop details</h3><label for="sn" style="margin-top:8px">Shop name</label><input id="sn" value="${S.shop}" onchange="set('shop',this.value,1)"><label for="ph" style="margin-top:10px">Phone</label><input id="ph" value="${S.phone}" inputmode="tel" onchange="set('phone',this.value,1)"></div>
+<p class="small c">Talk-to-Sell · Prototype with sample data</p></div>`}
+};
+
+/* ---------- settings actions ---------- */
+function set(k,v,keep){S[k]=v;save();if(keep){toast('Saved');return}const y=$('#main').scrollTop;render();$('#main').scrollTop=y}
+function setLang(l){S.lang=l;save();L=X[l];render();toast(LANGS[l].n);say(L.langSet,()=>{})}
+function testSound(){say('This is a test. If you can hear this, your speaker works.',()=>{})}
+async function testMic(){const m=$('#mt');try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const mr=new MediaRecorder(st),ch=[];mr.ondataavailable=e=>ch.push(e.data);mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());const a=$('#pl');a.src=URL.createObjectURL(new Blob(ch));a.hidden=false;m.textContent='Done. Press play to hear yourself. This recording stays on this device.'};mr.start();let s=5;m.textContent='Recording… speak now ('+s+')';const iv=setInterval(()=>{s--;m.textContent='Recording… speak now ('+s+')';if(s<=0){clearInterval(iv);mr.stop()}},1000)}catch(e){m.textContent='Microphone is not available or is blocked. You can still type.'}}
+
+/* ---------- ADD PRODUCT: guided voice flow ---------- */
+function startAdd(id){editOne=null;editId=id||null;D=id?{...products.find(p=>p.id==id)}:{name:'',price:0,qty:0,desc:'',img:null,t:'t1'};step=id?'review':'photo';stack=['products'];V='add';go('add',false);
+ if(id)toReview();else ask({text:L.photo,step:L.step(1,6),noInput:true})}
+function pick(cam){const f=$('#file');cam?f.setAttribute('capture','environment'):f.removeAttribute('capture');f.click()}
+function fileIn(el){const f=el.files[0];if(f)gotPhoto(URL.createObjectURL(f))}
+function gotPhoto(u){D.img=u;D.t=['t1','t2','t3'][products.length%3];step='name';render();askField('name')}
+function askField(f){step=f;render();const i=STEPS.indexOf(f);
+ ask({text:L.q[f],step:L.step(i+1,6),onInput:t=>{let v=t.trim();if(f==='price'||f==='qty'){v=num(t);if(isNaN(v)||v<=0)return false}else if(f==='desc'&&SKIP.test(norm(t)))v=`${D.name}. Good quality. Message to order.`;if(!v)return false;confirmField(f,v)}})}
+function confirmField(f,v){const i=STEPS.indexOf(f);const dsp=f==='price'?`${W(v)} naira`:f==='qty'?W(v):v;
+ const yes=()=>accept(f,v);ask({text:L.heard(dsp),step:L.step(i+1,6),quick:[{l:L.yes,f:yes},{l:L.again,f:()=>askField(f)}],onInput:t=>{const y=yn(t);if(y==='yes'||y==='skip')yes();else if(y==='no')askField(f);else return false}})}
+function accept(f,v){D[f]=v;if(editOne){editOne=null;toReview()}else{const n=STEPS[STEPS.indexOf(f)+1];n==='review'?toReview():askField(n)}}
+function toReview(){step='review';render();ask({text:L.review(D),step:L.step(6,6),quick:[{l:L.pub,f:publish},{l:L.change,f:changeMenu}],onInput:t=>{const y=yn(t);if(y==='yes')publish();else if(y==='no')changeMenu();else return false}})}
+function changeMenu(){const KW={name:/name|aha|oruko|suna/,price:/price|owo|onu ahia|farashi/,qty:/many|quant|iye|onu ogu|adadi/,desc:/desc|detail|apejuwe|nkowa|bayani/};
+ const go1=f=>{editOne=f;askField(f)};ask({text:L.changeQ,step:L.step(6,6),quick:['name','price','qty','desc'].map(f=>({l:L.f[f],f:()=>go1(f)})),onInput:t=>{const n=norm(t);const f=Object.keys(KW).find(k=>KW[k].test(n));if(!f)return false;go1(f)}})}
+function publish(){closeAsst();$('#main').innerHTML=hd(L.publishing,false)+`<div class="pad"><div class="spin" role="img" aria-label="${L.publishing}"></div><h2 class="c">${L.publishing}</h2></div>`;say(L.publishing,()=>{});
+ setTimeout(()=>{if(V!=='add')return;if(editId){Object.assign(products.find(p=>p.id==editId),{name:D.name,price:D.price,qty:D.qty,desc:D.desc,img:D.img});curP=products.find(p=>p.id==editId);editId=null;toast('Saved');go('product',false);return}
+  products.unshift({id:Date.now(),name:D.name,price:D.price,qty:D.qty,desc:D.desc,img:D.img,t:D.t});go('done',false);
+  ask({text:L.done,step:'✓',quick:[{l:'Add another',f:()=>startAdd()},{l:'Orders',f:()=>{tabGo('orders')}},{l:L.shopT,f:()=>go('shop')}],onInput:t=>{const n=norm(t);if(/add|another|kun|kara|fi/.test(n))startAdd();else if(/order|iwu|ibeere|oda/.test(n)){tabGo('orders')}else return false}})},1700)}
+function delAsk(){sheet(`<h2>Delete this product?</h2><p class="sub">Customers will no longer see it.</p><button class="btn danger" onclick="products=products.filter(p=>p.id!==curP.id);shut();toast('Deleted');tabGo('products')">Yes, delete</button><button class="btn sec" onclick="shut()">No, keep it</button>`)}
+function shareIt(){try{navigator.share?navigator.share({title:'Talk-to-Sell',url:location.href}):toast('Link copied (sample)')}catch(e){toast('Link copied (sample)')}}
+
+/* ---------- ORDERS: guided voice flow ---------- */
+function openOrder(id){curO=orders.find(o=>o.id==id);go('order');if(curO.status==='New'||curO.status==='Accepted'||curO.status==='Packed')orderGuide(curO)}
+function setO(o,s){o.status=s;render();orderGuide(o)}
+function orderGuide(o){const rn=VIEW.order;const yes=s=>t=>{const y=yn(t);if(y==='yes')setO(o,s);else return y==='no'&&o.status==='New'?setO(o,'Declined'):false};
+ if(o.status==='New')ask({text:L.oNew(o),step:'Order 1/3',quick:[{l:L.accept,f:()=>setO(o,'Accepted')},{l:L.no,f:()=>setO(o,'Declined')}],onInput:yes('Accepted')});
+ else if(o.status==='Accepted')ask({text:L.oPack,step:'Order 2/3',quick:[{l:L.packed,f:()=>setO(o,'Packed')}],onInput:yes('Packed')});
+ else if(o.status==='Packed')ask({text:L.oSent,step:'Order 3/3',quick:[{l:L.recv,f:()=>setO(o,'Delivered')}],onInput:yes('Delivered')});
+ else if(o.status==='Delivered')ask({text:L.oDone(o),step:'✓',noInput:true,quick:[{l:'Back to orders',f:()=>{tabGo('orders')}}]});
+ else ask({text:L.oNo,step:'✓',noInput:true,quick:[{l:'Back to orders',f:()=>{tabGo('orders')}}]})}
+const SAMPLE=[{item:'Ankara wrapper',qty:2,total:12000,t:'t1'},{item:'Braiding service',qty:1,total:3500,t:'t3'},{item:'Groundnut oil (1 litre)',qty:3,total:6000,t:'t2'}];
+function newOrder(){const s=SAMPLE[sim++%3],o={id:Date.now(),...s,date:'Just now',status:'New'};orders.unshift(o);renderNav();if(!S.nOrder){toast('New order received');return}
+ sheet(`<span class="badge b-new" style="align-self:flex-start">${ic('bell').replace('class="i"','class="i" style="width:16px;height:16px;vertical-align:-3px"')} New Order!</span><h2>Someone wants to buy your product.</h2><div class="card row" style="align-items:center">${th(o)}<div class="grow"><b>${o.item}</b><br><span class="small">${o.qty} × · ${naira(o.total)} · ${o.date}</span></div></div>
+ <button class="btn" onclick="shut();stopAll();curO=orders.find(x=>x.id==${o.id});go('order');orderGuide(curO)">View Order</button><button class="btn sec" onclick="say(L.alert(orders[0]),()=>{})">${ic('vol')} Listen to Order</button><button class="btn link" onclick="shut();stopAll()">Later</button>`);
+ if(S.nRead)say(L.alert(o),()=>{})}
+
+/* ---------- HOME voice command ---------- */
+function voiceCmd(){ask({text:L.cmd,step:L.assist,quick:[{l:L.addT||'Add a product',f:()=>startAdd()},{l:L.ordT,f:()=>{tabGo('orders')}},{l:L.profile,f:()=>tabGo('profile')}],
+ onInput:t=>{const n=norm(t);if(/add|product|sell|kaya|ngwaah|oja|kun|fi oja|tinye/.test(n))startAdd();else if(/order|track|iwu|ibeere|oda/.test(n)){tabGo('orders')}else if(/profile|setting|language|akoole|profa|bayani|lang/.test(n))tabGo('profile');else return false}})}
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov'){shut();stopAll()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){shut();stopAll()}});
+$('#a-in').addEventListener('keydown',e=>{if(e.key==='Enter')sendTyped()});
+if(TTS)speechSynthesis.getVoices();
+render();
+</script>
+</body>
+</html>

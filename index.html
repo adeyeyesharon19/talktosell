@@ -1,0 +1,1027 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FBF8F4">
+  <meta name="description" content="Talk-to-Sell makes it easier for small business owners to create product listings using their voice.">
+  <title>Talk-to -Sell | Your Voice, Your Business</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --burgundy: #70263F;
+      --burgundy-dark: #541B2E;
+      --gold: #C9A96E;
+      --paper: #FBF8F4;
+      --ink: #3B202B;
+      --muted: #88777D;
+      --line: #E9E0E1;
+      --blush: #F4EBE9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 48px));
+      margin: auto;
+    }
+
+    /* HEADER */
+
+    header {
+      height: 82px;
+      padding: 0 max(24px, calc((100vw - 1120px) / 2));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+      animation: slideDown .7s ease both;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font: 800 21px "Manrope", sans-serif;
+      letter-spacing: -1px;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--burgundy);
+      color: white;
+    }
+
+    .brand-name span {
+      color: var(--burgundy);
+    }
+
+    nav {
+      display: flex;
+      gap: 32px;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-size: 13px;
+      transition: color .3s;
+    }
+
+    nav a:hover {
+      color: var(--burgundy);
+    }
+
+    .header-link {
+      background: var(--burgundy);
+      color: white;
+      padding: 12px 18px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: .3s;
+    }
+
+    .header-link:hover {
+      background: var(--burgundy-dark);
+      transform: translateY(-3px);
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 650px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 55px;
+      padding-top: 65px;
+      padding-bottom: 65px;
+    }
+
+    .eyebrow {
+      color: var(--burgundy);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow span {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: var(--gold);
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+
+    .hero-copy {
+      animation: riseUp .9s .1s both;
+    }
+
+    .hero h1 {
+      font: 800 clamp(43px, 5.2vw, 68px)/1.1 "Manrope", sans-serif;
+      letter-spacing: -3px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 em {
+      color: var(--burgundy);
+      font-style: normal;
+    }
+
+    .hero-description {
+      max-width: 510px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .primary-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      padding: 15px 21px;
+      background: var(--burgundy);
+      color: white;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .3s;
+    }
+
+    .primary-button:hover {
+      background: var(--burgundy-dark);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 25px #70263f30;
+    }
+
+    .secondary-link {
+      color: var(--burgundy);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .hero-note {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .hero-note span {
+      color: var(--burgundy);
+      margin-right: 6px;
+    }
+
+    /* HERO IMAGE */
+
+    .hero-image {
+      position: relative;
+      animation: riseUp 1s .25s both;
+    }
+
+    /* UPDATED: image now fits inside the box without cropping */
+
+    .hero-image img {
+      display: block;
+      width: 100%;
+      height: 480px;
+      object-fit: contain;
+      object-position: center;
+      border-radius: 22px;
+      box-shadow: 0 25px 60px #70263f20;
+      transition: transform .6s ease;
+    }
+
+    .hero-image:hover img {
+      transform: scale(1.025);
+    }
+
+    .image-label {
+      position: absolute;
+      left: -25px;
+      bottom: 30px;
+      padding: 16px 20px;
+      background: white;
+      color: var(--burgundy);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px #70263f18;
+      font-size: 12px;
+      font-weight: 700;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    /* CHALLENGE SECTION */
+
+    .challenge {
+      padding: 90px 20px;
+      background: #F2E9E7;
+      text-align: center;
+    }
+
+    .challenge-content {
+      max-width: 780px;
+      margin: auto;
+    }
+
+    .challenge h2,
+    .section-heading h2,
+    .feature-copy h2,
+    .story-copy h2 {
+      font: 800 clamp(30px, 4vw, 44px)/1.2 "Manrope", sans-serif;
+      letter-spacing: -1.8px;
+    }
+
+    .challenge-description {
+      max-width: 690px;
+      margin: 18px auto 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    /* HOW IT WORKS */
+
+    .how-section {
+      padding-top: 105px;
+      padding-bottom: 110px;
+    }
+
+    .section-heading {
+      max-width: 720px;
+      text-align: center;
+      margin: 0 auto 48px;
+    }
+
+    .section-heading > p:last-child {
+      margin-top: 15px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .step-card {
+      position: relative;
+      min-height: 235px;
+      padding: 28px 25px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      transition: transform .35s, box-shadow .35s;
+    }
+
+    .step-card:hover {
+      transform: translateY(-9px);
+      box-shadow: 0 18px 38px #70263f12;
+    }
+
+    .step-number {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .step-icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      margin: 22px 0 18px;
+      border-radius: 12px;
+      background: var(--blush);
+      color: var(--burgundy);
+      font-size: 22px;
+      transition: .3s;
+    }
+
+    .step-card:hover .step-icon {
+      background: #EAD9B8;
+      transform: rotate(-8deg) scale(1.08);
+    }
+
+    .step-card h3 {
+      margin-bottom: 10px;
+      font: 700 16px "Manrope", sans-serif;
+    }
+
+    .step-card p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    /* FEATURES */
+
+    .features {
+      padding: 100px 0;
+      background: white;
+    }
+
+    .feature-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 85px;
+    }
+
+    .feature-copy h2 {
+      max-width: 480px;
+    }
+
+    .feature-description {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .feature-list {
+      display: grid;
+      gap: 23px;
+      margin-top: 30px;
+      list-style: none;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+    }
+
+    .check {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      background: var(--blush);
+      color: var(--burgundy);
+      font-weight: 800;
+      transition: .3s;
+    }
+
+    .feature-list li:hover .check {
+      transform: scale(1.15) rotate(8deg);
+    }
+
+    .feature-list b,
+    .feature-list small {
+      display: block;
+    }
+
+    .feature-list b {
+      font-size: 13px;
+    }
+
+    .feature-list small {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .quote-area {
+      position: relative;
+      min-height: 350px;
+      display: grid;
+      place-items: center;
+    }
+
+    .gold-circle {
+      position: absolute;
+      width: 290px;
+      height: 290px;
+      right: 0;
+      top: 20px;
+      border-radius: 50%;
+      background: #F0E5D3;
+      animation: pulse 6s ease-in-out infinite;
+    }
+
+    .quote-card {
+      position: relative;
+      z-index: 1;
+      width: min(360px, 100%);
+      padding: 36px;
+      border-radius: 20px;
+      background: var(--burgundy);
+      color: white;
+      box-shadow: 0 25px 55px #70263f25;
+      transition: transform .4s;
+    }
+
+    .quote-card:hover {
+      transform: translateY(-8px) rotate(-1deg);
+    }
+
+    .quote-mark {
+      color: var(--gold);
+      font: 60px Georgia, serif;
+    }
+
+    .quote-card h3 {
+      margin: 16px 0 22px;
+      font: 700 23px/1.4 "Manrope", sans-serif;
+    }
+
+    .quote-card p {
+      margin-top: 16px;
+      color: #EBDDE1;
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    .quote-line {
+      height: 1px;
+      background: #ffffff55;
+    }
+
+    /* SELLER STORY */
+
+    .seller-story {
+      padding: 95px 0;
+      background: #F2E9E7;
+    }
+
+    .story-layout {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .story-copy p:not(.eyebrow) {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    /* UPDATED: story image box */
+
+    .story-image {
+      height: 390px;
+      overflow: hidden;
+      border-radius: 22px;
+      background: #FBF8F4;
+      box-shadow: 0 24px 55px #70263f20;
+    }
+
+    /* UPDATED: complete image fits inside the box */
+
+    .story-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      transition: transform .7s;
+    }
+
+    .story-image:hover img {
+      transform: scale(1.05);
+    }
+
+    /* FOOTER */
+
+    footer {
+      width: min(1120px, calc(100% - 48px));
+      min-height: 110px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    footer p,
+    footer small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    /* SCROLL REVEAL */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .step-card:nth-child(2) {
+      transition-delay: .12s;
+    }
+
+    .step-card:nth-child(3) {
+      transition-delay: .24s;
+    }
+
+    /* KEYFRAMES */
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes riseUp {
+      from {
+        opacity: 0;
+        transform: translateY(28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: .8;
+      }
+      50% {
+        transform: scale(1.05);
+        opacity: .5;
+      }
+    }
+
+    /* RESPONSIVE DESIGN */
+
+    @media (max-width: 800px) {
+      header {
+        padding: 0 24px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .hero-image img {
+        height: 430px;
+      }
+
+      .feature-layout,
+      .story-layout {
+        grid-template-columns: 1fr;
+        gap: 45px;
+      }
+
+      .steps {
+        gap: 13px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        height: 72px;
+        padding: 0 18px;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .brand {
+        font-size: 18px;
+      }
+
+      .header-link {
+        padding: 11px 13px;
+        font-size: 11px;
+      }
+
+      .container {
+        width: calc(100% - 36px);
+      }
+
+      .hero {
+        padding-top: 60px;
+        padding-bottom: 65px;
+      }
+
+      .hero h1 {
+        font-size: 46px;
+        letter-spacing: -2px;
+      }
+
+      .hero-description {
+        font-size: 13px;
+      }
+
+      .hero-actions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .hero-image img {
+        height: 330px;
+      }
+
+      .image-label {
+        left: -8px;
+        bottom: 18px;
+      }
+
+      .challenge {
+        padding: 65px 20px;
+      }
+
+      .challenge h2,
+      .section-heading h2,
+      .feature-copy h2,
+      .story-copy h2 {
+        font-size: 32px;
+      }
+
+      .how-section,
+      .features {
+        padding: 70px 0;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .step-card {
+        min-height: 0;
+      }
+
+      .quote-area {
+        min-height: 300px;
+      }
+
+      .gold-circle {
+        width: 240px;
+        height: 240px;
+      }
+
+      .quote-card {
+        width: 300px;
+        padding: 28px;
+      }
+
+      .quote-card h3 {
+        font-size: 20px;
+      }
+
+      .story-image {
+        height: 280px;
+      }
+
+      .seller-story {
+        padding: 65px 0;
+      }
+
+      footer {
+        width: calc(100% - 36px);
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 25px 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <a href="#" class="brand">
+      <span class="brand-mark">T</span>
+      <span class="brand-name">talk<span>to</span>sell</span>
+    </a>
+
+    <nav>
+      <a href="#how-it-works">How it works</a>
+      <a href="#why-talk-to-sell">Why Talk-to-Sell</a>
+    </nav>
+
+    <a href="app.html" class="header-link">Explore <span>↗</span></a>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero container">
+
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> SELL IN YOUR OWN VOICE</p>
+
+        <h1>Your business deserves to be <em>heard.</em></h1>
+
+        <p class="hero-description">
+          Create your online product listings by speaking naturally.
+          No long descriptions. No complicated setup. Just your voice,
+          your products and a simpler way to get discovered.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#how-it-works" class="primary-button">
+            See how it works <span>→</span>
+          </a>
+
+          <a href="#why-talk-to-sell" class="secondary-link">
+            Why Talk-to-Sell ↓
+          </a>
+        </div>
+
+        <p class="hero-note">
+          <span>✓</span> Review and edit every listing before you share it.
+        </p>
+      </div>
+
+      <div class="hero-image">
+        <img
+          id="heroDashboardImage"
+          src="images/Talk-to-Sell Smartphone Mockup.png"
+          alt="A small business owner using her phone in her shop"
+        >
+        <div class="image-label">✦ Your business, your voice</div>
+      </div>
+
+    </section>
+
+    <!-- THE CHALLENGE -->
+    <section class="challenge">
+      <div class="challenge-content reveal">
+        <p class="eyebrow">THE CHALLENGE</p>
+
+        <h2>Getting online shouldn't depend on how well you type.</h2>
+
+        <p class="challenge-description">
+          Many small business owners know their products inside out,
+          but writing descriptions, navigating forms or communicating
+          in unfamiliar languages can make selling online feel harder
+          than it needs to be.
+        </p>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-section container" id="how-it-works">
+
+      <div class="section-heading reveal">
+        <p class="eyebrow">A SIMPLER WAY TO SELL</p>
+
+        <h2>From your voice to your shop.</h2>
+
+        <p>
+          Talk-to-Sell helps turn what you already know about your
+          product into a listing you can check and share.
+        </p>
+      </div>
+
+      <div class="steps">
+
+        <article class="step-card reveal">
+          <span class="step-number">01</span>
+          <div class="step-icon">▧</div>
+          <h3>Add your product</h3>
+          <p>
+            Choose a product photo so customers can see what you offer.
+          </p>
+        </article>
+
+        <article class="step-card reveal">
+          <span class="step-number">02</span>
+          <div class="step-icon">◖</div>
+          <h3>Tell us about it</h3>
+          <p>
+            Speak in your own words or type if that works better for you.
+          </p>
+        </article>
+
+        <article class="step-card reveal">
+          <span class="step-number">03</span>
+          <div class="step-icon">✓</div>
+          <h3>Review and share</h3>
+          <p>
+            Check the name, description and price. Make changes before
+            sharing your shop.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- WHY TALK-TO-SELL -->
+    <section class="features" id="why-talk-to-sell">
+      <div class="feature-layout container">
+
+        <div class="feature-copy reveal">
+          <p class="eyebrow">DESIGNED AROUND THE SELLER</p>
+
+          <h2>Your business. Your words. Your choice.</h2>
+
+          <p class="feature-description">
+            Talk-to-Sell is designed to make creating a product listing
+            feel more approachable, especially when typing or writing
+            a long description is a barrier.
+          </p>
+
+          <ul class="feature-list">
+
+            <li>
+              <span class="check">✓</span>
+              <div>
+                <b>Voice-first listing</b>
+                <small>
+                  Describe your product naturally instead of starting
+                  with a blank form.
+                </small>
+              </div>
+            </li>
+
+            <li>
+              <span class="check">✓</span>
+              <div>
+                <b>Flexible input</b>
+                <small>
+                  Use voice or type your details. Choose what works for you.
+                </small>
+              </div>
+            </li>
+
+            <li>
+              <span class="check">✓</span>
+              <div>
+                <b>You approve the details</b>
+                <small>
+                  Listen, review and correct your product information
+                  before it goes live.
+                </small>
+              </div>
+            </li>
+
+          </ul>
+        </div>
+
+        <div class="quote-area reveal">
+          <div class="gold-circle"></div>
+
+          <div class="quote-card">
+            <span class="quote-mark">“</span>
+
+            <h3>
+              I know my product. I just need an easier way to tell
+              people about it.
+            </h3>
+
+            <div class="quote-line"></div>
+
+            <p>
+              Talk-to-Sell is built to make that next step simpler.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SELLER STORY -->
+    <section class="seller-story">
+      <div class="story-layout container">
+
+        <div class="story-copy reveal">
+          <p class="eyebrow">MADE WITH SELLERS IN MIND</p>
+
+          <h2>Let your products speak for themselves.</h2>
+
+          <p>
+            Every business has a story. Talk-to-Sell is here to make it
+            easier for sellers to share what they offer, in their own
+            words and in a way that feels natural.
+          </p>
+        </div>
+
+        <div class="story-image reveal">
+          <img
+            id="storyDashboardImage"
+            src="images/Talk-to-Sell Smartphone Mockup.png"
+            width="200"
+            alt="A business owner managing her shop with her phone"
+          >
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="#" class="brand">
+      <span class="brand-mark">T</span>
+      <span class="brand-name">talk<span>to</span>sell</span>
+    </a>
+
+    <p>Made for sellers. Powered by your voice.</p>
+
+    <small>© 2026 Talk-to-Sell</small>
+  </footer>
+
+  <!-- SCROLL ANIMATIONS -->
+  <script>
+    const revealElements = document.querySelectorAll(".reveal");
+
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.15
+    });
+
+    revealElements.forEach((element) => {
+      observer.observe(element);
+    });
+  </script>
+
+</body>
+</html>

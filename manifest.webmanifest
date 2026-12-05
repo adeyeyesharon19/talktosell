@@ -1,0 +1,1 @@
+{"name":"Talk-to-Sell","short_name":"Talk-to-Sell","description":"Your shop. Your voice.","start_url":"./app.html","scope":"./","display":"standalone","background_color":"#faf7f0","theme_color":"#1f5130","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}

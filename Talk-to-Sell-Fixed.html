@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Talk-to-Sell</title>
+<meta name="theme-color" content="#7A1E2F">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#FAF6EE;--card:#FFFDF8;--green:#7A1E2F;--green2:#5C1423;--sage:#F3E8CF;--line:#E4D3AC;--amber:#C6A15B;--ink:#2E1B21;--mute:#8A7568;--bad:#7A1E2F;
+--r:20px;--focus:#1F4E8C;--ok:#1E6B3A;font-family:ui-rounded,"Segoe UI",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#5E1523;color:var(--ink);font-size:17px;line-height:1.5}
+body.hc{--ink:#000;--mute:#241800;--line:#2B1C00;--sage:#EFE6D2;--amber:#8a6a1f}
+body.hc .card,body.hc button,body.hc input,body.hc textarea{border-width:2px}
+body.hc .card{border-style:solid;border-color:#000}
+#app{max-width:430px;min-height:100dvh;margin:auto;background:var(--bg);position:relative;padding:0 16px calc(170px + env(safe-area-inset-bottom));box-shadow:0 0 60px rgba(0,0,0,.35)}
+#app.zx1{zoom:1.12}
+#app.zx2{zoom:1.25}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(6px + env(safe-area-inset-top)) 12px 6px;min-height:60px;position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);z-index:5}
+header h1{display:none}
+.brand{flex:none;display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;color:var(--green);white-space:nowrap;margin-right:0;padding-right:0;min-width:0}
+.brand .mic{width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:18px;flex:none;margin-right:2px}
+.hrow{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:0;overflow-x:auto;padding:4px 2px;margin-left:8px;scrollbar-width:none}
+.hrow::-webkit-scrollbar{display:none}
+.authbtns{display:flex;gap:10px;flex:none}
+.authbtns button{min-height:44px;padding:0 18px;font-size:15px;border-radius:12px;white-space:nowrap}
+#loginBtn{background:var(--card);border:2px solid var(--green)}
+#signupBtn{background:var(--green);color:#fff}
+#langPill{flex:none;white-space:nowrap}
+/* landing / product info */
+.hero{background:#FFFDF8;color:var(--ink);border-radius:24px;box-shadow:0 8px 24px rgba(122,30,47,.12);padding:26px 20px;text-align:center;margin:14px 0}
+.hero h2{font-size:30px;margin:6px 0;color:#111}
+.hero p{color:#666}
+.hero .pill{display:inline-block;background:#F3E8CF;color:#7A1E2F;border-radius:99px;padding:4px 14px;font-size:14px;font-weight:700}
+.heroBtns{display:flex;gap:10px;margin-top:16px}
+.heroBtns button{flex:1;min-height:54px;border-radius:14px;font-size:17px;font-weight:800}
+#heroSignup{background:#7A1E2F;color:#FFFDF8;border:2px solid #7A1E2F}
+#heroLogin{background:#FFFDF8;color:#7A1E2F;border:2px solid #7A1E2F;border-radius:14px}
+.guestLink{background:none;border:0;color:#7A1E2F;text-decoration:underline;min-height:44px;margin-top:6px;font-size:15px;cursor:pointer}
+.infoGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.infoCard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;font-size:15px;box-shadow:0 6px 18px rgba(122,30,47,.10)}
+.infoCard b{display:block;font-size:16px;margin-bottom:4px}
+.steps{list-style:none;margin:10px 0;padding:0;display:grid;gap:10px}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 6px 18px rgba(122,30,47,.10)}
+.steps .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800}
+/* auth popup */
+#authWrap,#logoutWrap{position:fixed;inset:0;background:rgba(23,38,28,.55);z-index:20;display:grid;place-items:center;padding:18px;overflow-y:auto}
+#authBox,#logoutBox{background:var(--card);border-radius:22px 22px 0 0;padding:20px 18px 24px;max-width:430px;width:100%;max-height:calc(100dvh - 36px);overflow-y:auto;margin:auto auto 0;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+#authBox h2,#logoutBox h2{margin-top:0}
+.tabs{display:flex;gap:8px;margin:10px 0}
+.tabs button{flex:1;min-height:48px;border-radius:14px;background:#FFFDF8;border:2px solid var(--line);font-weight:700;color:var(--ink);cursor:pointer}
+.tabs [aria-selected=true]{background:#FFFDF8;color:var(--ink);border-color:#7A1E2F;box-shadow:0 4px 12px rgba(122,30,47,.20)}
+#logoutBox{max-width:340px;text-align:center}
+@media(max-width:420px){
+  body{font-size:16px}
+  #app{padding-left:12px;padding-right:12px}
+  header{flex-wrap:wrap;gap:10px}
+  .brand{flex:1 1 auto;font-size:16px;margin-right:0;padding-right:0;gap:7px;min-width:0;overflow:hidden}
+  .brand .mic{width:28px;height:28px;font-size:16px}
+  .hrow{flex:1 1 100%;justify-content:flex-start;gap:8px;padding:2px;margin-left:0;overflow-x:auto;scrollbar-width:none}
+  .hrow::-webkit-scrollbar{display:none}
+  .authbtns{gap:8px}
+  .authbtns button{padding:0 12px;font-size:14px;min-height:42px}
+  #langPill{font-size:14px;min-height:42px;padding:0 12px;flex:none}
+  .hero h2{font-size:25px}
+  .heroBtns{flex-direction:column}
+  .infoGrid{grid-template-columns:1fr}
+  .row{flex-wrap:wrap}
+}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:48px;border-radius:14px;padding:0 18px;background:var(--sage);color:var(--green);font-weight:700}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.icon{width:48px;padding:0;font-size:22px;background:var(--card);border:1px solid var(--line)}
+.chip{min-height:44px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.primary{background:#7A1E2F!important;color:#fff;min-height:58px;font-size:19px;width:100%;border-radius:14px;box-shadow:0 8px 18px rgba(122,30,47,.35)}
+.ghost{background:#FFFDF8;border:2px solid var(--line);color:var(--ink);width:100%}
+.warn{background:#FFF3DC;color:#6B4300;border:1px solid var(--amber)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:14px 0;box-shadow:0 6px 18px rgba(122,30,47,.10)}
+.screen{padding-top:6px}
+h2{font-size:26px;line-height:1.2;margin:8px 0}
+p{margin:6px 0}.mute{color:var(--mute);font-size:15px}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+.srow{display:flex;gap:10px;align-items:center;margin:10px 0}
+.srow input{flex:1;min-width:0}
+.srowcard{display:flex;gap:10px;align-items:center}
+.srowcard>span{flex:1}
+.srowcard b{display:block}
+#searchMic{flex:none;width:56px;padding:0;display:grid;place-items:center}
+.mitem .ic{font-weight:800;font-size:18px}
+.list button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);color:var(--ink);min-height:68px;border-radius:16px;margin:10px 0;box-shadow:0 6px 16px rgba(122,30,47,.10);cursor:pointer;font-size:16px}
+.list .ic{font-size:26px;width:44px;height:44px;border-radius:50%;background:#F3E8CF;color:var(--green);display:grid;place-items:center;flex:none}
+.list .ic svg{width:24px;height:24px}
+.list small{display:block;color:var(--mute);font-weight:400}
+.badge{margin-left:auto;background:var(--amber);color:#2B1C00;border-radius:99px;padding:2px 11px;font-size:15px;flex:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats b{display:block;font-size:17px}.stats span{font-size:13px;color:var(--mute)}
+.orbwrap{display:grid;place-items:center;padding:26px 0 8px}
+.orb{position:relative;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#A63A50,#7A1E2F);color:#FFFDF8;font-size:58px;padding:0;box-shadow:0 0 0 14px rgba(122,30,47,.14),0 0 0 32px rgba(198,161,91,.20);border:0;cursor:pointer;display:grid;place-items:center}
+.orb.on{animation:rip2 1.5s infinite}
+@keyframes rip2{0%{box-shadow:0 0 0 0 rgba(122,30,47,.45),0 0 0 14px rgba(122,30,47,.14)}100%{box-shadow:0 0 0 30px rgba(122,30,47,0),0 0 0 48px rgba(122,30,47,0)}}
+.center{text-align:center}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,textarea{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px;background:#fff;min-height:52px}
+textarea{min-height:96px;resize:vertical}
+.num{font-size:28px;font-weight:800;text-align:center}
+.photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);background:#EAF1FB;display:block}
+.bar{height:12px;background:var(--sage);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--green)}
+.err{color:var(--bad);font-weight:700}
+.demo{border:2px dashed var(--amber);background:#FFF8EA;border-radius:14px;padding:10px 12px;font-weight:700;margin:12px 0}
+.price{font-size:30px;font-weight:800;color:var(--green)}
+.st{display:inline-block;border-radius:99px;padding:3px 12px;background:var(--sage);font-weight:700;font-size:15px}
+.lang{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);color:var(--ink);min-height:66px;border-radius:16px;margin:10px 0;box-shadow:0 6px 16px rgba(122,30,47,.10);cursor:pointer;font-size:16px;padding:0 18px}
+.lang[aria-pressed=true]{background:#FFFDF8;border:2px solid #7A1E2F}
+.lang .tick{margin-left:auto;font-weight:700}
+#tabbar{position:fixed;left:0;right:0;bottom:0;max-width:430px;margin:auto;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);z-index:8;padding:4px 8px calc(10px + env(safe-area-inset-bottom))}
+#tabbar button{background:none;border:0;min-height:58px;border-radius:10px;font-size:12px;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:700;cursor:pointer;padding:2px;position:relative}
+#tabbar button span.i{display:grid;place-items:center}
+#tabbar button svg{width:24px;height:24px}
+#tabbar button.on{color:var(--green);background:var(--sage)}
+.tdot{position:absolute;top:2px;left:calc(50% + 10px);min-width:20px;height:20px;border-radius:10px;background:var(--green);color:#fff;font-size:12px;display:grid;place-items:center;padding:0 5px;border:2px solid var(--card)}
+#fab{position:fixed;right:max(16px,calc(50% - 199px));bottom:calc(86px + env(safe-area-inset-bottom));min-height:60px;border-radius:30px;background:var(--green);color:#fff;box-shadow:0 8px 20px rgba(122,30,47,.35);z-index:6}
+#sheet{position:fixed;left:0;right:0;bottom:0;max-width:430px;margin:auto;background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);padding:8px 18px calc(18px + env(safe-area-inset-bottom));z-index:9}
+#sheet::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 8px}
+#vq{font-size:20px;font-weight:800}#heard{min-height:26px;font-style:italic}
+.chipact{display:inline-block;background:var(--sage);border-radius:99px;padding:2px 12px;font-weight:700;font-size:15px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;background:var(--ink);color:#fff;border-radius:14px;padding:10px 16px;z-index:30;max-width:90%}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:30px;font-weight:800;margin:6px auto}
+.thumb{width:64px;height:64px;object-fit:cover;border-radius:14px;background:#EAF1FB;flex:none}
+.sprow{display:flex;gap:12px;align-items:center}
+.spinfo{flex:1;min-width:0}
+.spinfo b{display:block;font-size:17px}
+.bignum{font-size:17px;font-weight:700;word-break:break-all}
+.btn-ic{width:20px;height:20px;vertical-align:-4px;margin-right:6px}
+.infoCard svg{width:22px;vertical-align:-5px;margin-right:6px}
+.brand .mic svg{width:18px;height:18px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.orb.on{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <button class="icon" id="back" aria-label="Go back" hidden>←</button>
+  <h1 id="ttl">Talk-to-Sell</h1>
+  <div class="brand"><span class="mic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#FFFDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg></span><span>Talk-to-Sell</span></div>
+  <div class="hrow">
+    <div class="authbtns" id="authBtns">
+      <button id="loginBtn">Log in</button>
+      <button id="signupBtn">Sign up</button>
+    </div>
+    <button class="chip" id="langPill" hidden>Pidgin</button>
+  </div>
+</header>
+
+<!-- WELCOME / PRODUCT INFO -->
+<main class="screen" id="s-welcome">
+  <div class="hero">
+    <span class="pill">Voice shop for market sellers</span>
+    <h2>Your shop. Your voice.</h2>
+    <p>Sell with your voice in Pidgin, English, Yorùbá, Igbo or Hausa. Snap a photo, speak the price, post your shop — no typing needed.</p>
+    <div class="heroBtns">
+      <button id="heroSignup">Sign up free</button>
+      <button id="heroLogin">Log in</button>
+    </div>
+    <button class="guestLink" id="guestBtn">Continue without account →</button>
+  </div>
+  <div class="card">
+    <b>What is Talk-to-Sell?</b>
+    <p class="mute">Talk-to-Sell turns your phone into an online shop. It listens to you, writes your product post, reads orders aloud, and tracks deliveries. Made for traders who prefer talking to typing. Demo only — no real money moves.</p>
+  </div>
+  <div class="infoGrid">
+    <div class="infoCard"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><circle cx="12" cy="13" r="3.5"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/></svg> Easy posting</b>Photo + voice. We find the price and stock for you.</div>
+    <div class="infoCard"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3.5L12 18.5v-13L7.5 10z"/><path d="M15 9a4.5 4.5 0 0 1 0 6"/></svg> Reads aloud</b>Hear your post and new orders in your language.</div>
+    <div class="infoCard"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5h16v2a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0v-2z"/><path d="M5.5 13.5V20h13v-6.5"/></svg> Instant shop</b>Share your shop on WhatsApp with one tap.</div>
+    <div class="infoCard"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5"/><path d="M12 12v9"/></svg> Order tracking</b>New → Packed → On the way → Delivered.</div>
+  </div>
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><span class="n">1</span><span><b>Sign up &amp; speak.</b><br><span class="mute">Tap the big mic and say what you sell, price and stock.</span></span></li>
+    <li><span class="n">2</span><span><b>Check &amp; post.</b><br><span class="mute">We read it back. Say “proceed” or edit, then post am.</span></span></li>
+    <li><span class="n">3</span><span><b>Sell &amp; track.</b><br><span class="mute">Buyers order, you hear an alert and follow delivery.</span></span></li>
+  </ol>
+  <div class="card center">
+    <b>Free demo in 5 languages</b>
+    <p class="mute">Pidgin • English • Yorùbá • Igbo • Hausa</p>
+    <button class="primary" id="welcomeStart">Start my shop</button>
+    <button class="ghost" data-go="lang" style="margin-top:10px">Language: <span id="welcomeLangName">Pidgin</span></button>
+  </div>
+</main>
+
+<!-- HOME -->
+<main class="screen" id="s-home" hidden>
+  <div class="center"><h2 id="homeShopName">My Shop</h2>
+  <p class="mute" id="homeTap">Tap the big button and tell us wetin you wan do.</p></div>
+  <div class="orbwrap"><button class="orb" id="orb" aria-label="Talk to Talk-to-Sell"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="#FFFDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5M8.5 21.5h7"/></svg></button></div>
+  <p class="center mute" id="homeHint">Try saying: “Add product”, “My orders”, “Profile”</p>
+  <div class="card stats" aria-label="Shop summary">
+    <div><b id="stProd">0</b><span>Products</span></div>
+    <div><b id="stNew">0</b><span>New orders</span></div>
+    <div><b id="stLang">Pidgin</b><span>Language</span></div>
+  </div>
+  <div class="list">
+    <button data-go="add"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><circle cx="12" cy="13" r="3.5"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/></svg></span><span><b>Add a product</b><small>Photo, then talk or type</small></span></button>
+    <button data-go="shop"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5h16v2a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0v-2z"/><path d="M5.5 13.5V20h13v-6.5"/></svg></span><span><span id="dashShopName">My Shop</span><small>See what customers see</small></span></button>
+    <button data-go="orders"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5"/><path d="M12 12v9"/></svg></span><span>My orders<small>Listen to and prepare orders</small></span><span class="badge" id="ordBadge" hidden>0</span></button>
+    <button data-go="profile"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></span><span>My shop profile<small>Name, contact and language</small></span></button>
+  </div>
+  <button class="ghost" id="reset">Reset demo</button>
+  <p class="mute center">Your shop is checked by you before it goes live.</p>
+</main>
+
+<!-- ADD PRODUCT -->
+<main class="screen" id="s-add" hidden>
+  <h2>Take a photo of what you sell</h2>
+  <img class="photo" id="addPhoto" alt="Product photo preview">
+  <div class="row" style="margin-top:10px">
+    <button onclick="$('cam').click()"><svg viewBox="0 0 24 24" class="btn-ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><circle cx="12" cy="13" r="3.5"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/></svg>Take photo</button>
+    <button onclick="$('file').click()"><svg viewBox="0 0 24 24" class="btn-ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M3.5 18l-5-5 3.5 3.5 3-3 5.5 5.5"/></svg>Add photo</button>
+  </div>
+  <input type="file" id="cam" accept="image/*" capture="environment" hidden>
+  <input type="file" id="file" accept="image/*" hidden>
+  <div class="card">
+    <b>Tell us wetin you dey sell</b>
+    <p class="mute">Tell us the product, the price, and how many remain.</p>
+    <button class="primary" id="micAdd"><svg viewBox="0 0 24 24" class="btn-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg>Speak</button>
+    <label for="typed">Or type it here</label>
+    <textarea id="typed" placeholder="Dis Ankara wrapper na pure cotton, six thousand Naira each, three pieces remain."></textarea>
+    <p class="err" id="addErr" role="alert"></p>
+    <div class="row"><button id="sample">Use sample details</button><button class="primary" id="goProc" style="min-height:48px;font-size:17px">Check am</button></div>
+  </div>
+</main>
+
+<!-- PROCESSING -->
+<main class="screen" id="s-proc" hidden>
+  <h2>Make we check your product details</h2>
+  <div class="card"><p id="procTxt" role="status">Reading your details…</p><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="bar"><i id="barI"></i></div></div>
+  <button class="ghost" id="procCancel">Cancel</button>
+</main>
+
+<!-- REVIEW -->
+<main class="screen" id="s-review" hidden>
+  <h2 id="rvHead">Check your product</h2>
+  <img class="photo" id="rvPhoto" alt="Product photo">
+  <p class="warn card" id="rvWarn" hidden role="alert">Check the price and stock before you post.</p>
+  <label for="rvTitle">Product name</label><input id="rvTitle">
+  <label for="rvDesc">Description</label><textarea id="rvDesc"></textarea>
+  <label for="rvPrice">Price (₦)</label>
+  <div class="row"><button id="pMinus" aria-label="Reduce price by 500 naira">−₦500</button><input id="rvPrice" inputmode="numeric" class="num"><button id="pPlus" aria-label="Add 500 naira">+₦500</button></div>
+  <label for="rvStock">How many remain</label>
+  <div class="row"><button id="sMinus" aria-label="One less">−1</button><input id="rvStock" inputmode="numeric" class="num"><button id="sPlus" aria-label="One more">+1</button></div>
+  <div class="card" style="margin-top:18px"><button class="ghost" id="play"><svg viewBox="0 0 24 24" class="btn-ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3.5L12 18.5v-13L7.5 10z"/><path d="M15 9a4.5 4.5 0 0 1 0 6"/></svg>Play my post</button><button class="ghost" id="stopPlay" style="margin-top:8px"><svg viewBox="0 0 24 24" class="btn-ic" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>Stop audio</button><p class="mute" id="rbText"></p></div>
+  <button class="primary" id="yes">YES, POST AM</button>
+  <button class="ghost" id="change" style="margin-top:10px">CHANGE AM</button>
+</main>
+
+<!-- STOREFRONT / SHOP MANAGER -->
+<main class="screen" id="s-shop" hidden>
+  <h2 id="shopTitle">My Shop</h2>
+  <div id="shopEmpty" class="card center" hidden><p><b>No product yet</b></p><p class="mute">Create your digital shop by adding your first product.</p><button class="primary" data-go="add">Start my shop</button></div>
+  <div id="shopFull" hidden>
+    <p class="mute">Your shop is ready (demo — not a public website)</p>
+    <div id="shopProdList"></div>
+    <button class="primary" id="addAnother">+ Add new product</button>
+    <div class="row" style="margin-top:10px"><button id="share">Share my shop</button><button id="copy">Copy demo link</button></div>
+    <button class="ghost" id="readShop" style="margin-top:10px"><svg viewBox="0 0 24 24" class="btn-ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3.5L12 18.5v-13L7.5 10z"/><path d="M15 9a4.5 4.5 0 0 1 0 6"/></svg>Read my shop aloud</button>
+  </div>
+</main>
+
+<!-- BUYER MARKETPLACE -->
+<main class="screen" id="s-market" hidden>
+  <h2>Browse products</h2>
+  <p class="mute">Fresh items from sellers (demo).</p>
+  <div class="card srowcard"><span><b id="mkWho">Shopping as guest</b><small class="mute" id="mkWhoSub">Sign up to place orders</small></span><button class="chip" data-go="profile" style="flex:none">Profile</button></div>
+  <div class="srow"><input id="searchInput" placeholder="Search products or shops" aria-label="Search products"><button id="searchMic" aria-label="Search by voice"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg></button></div>
+  <div class="list" id="marketList"></div>
+  <div id="marketEmpty" class="card center" hidden><p><b>No products yet</b></p><p class="mute">When sellers post items, they appear here.</p></div>
+</main>
+
+<!-- PRODUCT DETAILS -->
+<main class="screen" id="s-view" hidden>
+  <h2 id="vwShop">Shop</h2>
+  <img class="photo" id="vwPhoto" alt="Product photo">
+  <div class="card"><h2 id="vwTitle" style="margin-top:0"></h2><p id="vwDesc"></p><p class="price" id="vwPrice"></p><p><span class="st" id="vwStock"></span></p></div>
+  <button class="primary" id="vwBuy">Buy now</button>
+  <div class="row" style="margin-top:10px"><button id="vwContact">Contact seller</button><button id="vwRead">Read aloud</button></div>
+</main>
+
+<!-- BUYER CHECKOUT -->
+<main class="screen" id="s-buy" hidden>
+  <h2>Buyer checkout</h2>
+  <div class="demo">Demo order — no real payment was made</div>
+  <div class="card"><b id="byTitle"></b><p class="mute" id="byPrice"></p>
+    <label for="buyer">Buyer name</label><input id="buyer" placeholder="Buyer name" autocomplete="off">
+    <label for="qty">Quantity</label>
+    <div class="row"><button id="qMinus" aria-label="One less">−</button><input id="qty" class="num" value="1" inputmode="numeric"><button id="qPlus">One more</button></div>
+    <p class="price" id="byTotal"></p><p class="err" id="byErr" role="alert"></p></div>
+  <button class="primary" id="place">Place demo order</button>
+</main>
+
+<!-- SELLER ALERT -->
+<main class="screen" id="s-alert" hidden>
+  <h2>New order!</h2>
+  <div class="card" role="status"><p class="price" id="alAmt"></p><p id="alTxt"></p><p class="mute" id="alBuyer"></p></div>
+  <div class="demo">Demo order — no real payment was made</div>
+  <button class="primary" id="readAlert"><svg viewBox="0 0 24 24" class="btn-ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3.5L12 18.5v-13L7.5 10z"/><path d="M15 9a4.5 4.5 0 0 1 0 6"/></svg>Read alert aloud</button>
+  <div class="row" style="margin-top:10px"><button id="stopAlert"><svg viewBox="0 0 24 24" class="btn-ic" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>Stop audio</button><button data-go="orders">View orders</button></div>
+</main>
+
+<!-- ORDERS -->
+<main class="screen" id="s-orders" hidden>
+  <h2>My orders</h2>
+  <div class="card center"><b id="salesTitle">Sales summary</b><p class="price" id="salesRev">₦0</p><p class="mute" id="salesLine">0 items • 0 orders</p></div>
+  <button class="ghost" id="trackVoice"><svg viewBox="0 0 24 24" class="btn-ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3.5L12 18.5v-13L7.5 10z"/><path d="M15 9a4.5 4.5 0 0 1 0 6"/></svg>Track latest order by voice</button>
+  <div id="ordList"></div>
+  <div id="ordEmpty" class="card center" hidden><p><b>No orders yet</b></p><p class="mute">When a buyer orders, it shows here with a sound alert.</p><button data-go="shop">Open my shop</button></div>
+  <p class="mute">Order steps are simulated for this demo.</p>
+</main>
+
+<!-- SHOP PROFILE -->
+<main class="screen" id="s-profile" hidden>
+  <h2>My profile</h2>
+  <div class="card center"><div class="avatar" id="pfAvatar">?</div><b id="pfShop">My Shop</b><p class="mute" id="pfRole">Seller</p></div>
+  <div class="card"><label for="pfName">Display name</label><input id="pfName" autocomplete="off">
+    <p class="mute">Your shop name comes from this name.</p>
+    <label>Login contact (cannot be changed)</label><p id="pfContact" class="bignum"></p>
+    <button class="primary" id="pfSave">Save profile</button></div>
+  <div class="card"><b>Display and voice</b>
+    <p class="mute">Text size</p>
+    <div class="tabs" role="group" aria-label="Text size">
+      <button id="tz0" aria-selected="true">Normal</button><button id="tz1" aria-selected="false">Large</button><button id="tz2" aria-selected="false">Extra large</button>
+    </div>
+    <button class="lang" id="voiceTgl" aria-pressed="true"><span>Speak instructions aloud</span><span class="tick" id="voiceTick">On</span></button>
+    <button class="lang" id="hcTgl" aria-pressed="false"><span>High contrast</span><span class="tick" id="hcTick">Off</span></button>
+  </div>
+  <button class="ghost" data-go="lang">Change language</button>
+  <button class="ghost" id="profileLogout" style="margin-top:10px">Log out</button>
+</main>
+
+<!-- LANGUAGE -->
+<main class="screen" id="s-lang" hidden>
+  <h2>Choose your language</h2>
+  <p class="mute">Voice prompts and speech listening use this language.</p>
+  <div id="langList"></div>
+  <p class="mute">More local languages are coming. Speech recognition quality varies by browser and phone.</p>
+</main>
+</div>
+
+<!-- LOGIN / SIGNUP -->
+<div id="authWrap" hidden>
+  <div id="authBox" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <h2 id="authTitle">Welcome</h2>
+    <p class="mute" id="authSub">Demo account — stays on this phone only.</p>
+    <label style="margin-top:4px">I am a:</label>
+    <div class="tabs" role="radiogroup" aria-label="Choose buyer or seller">
+      <button id="roleBuyer" aria-selected="true"><svg viewBox="0 0 24 24" class="btn-ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 6.5h2.2l2.3 11h10.4l2.1-8H7"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="16.5" cy="19.5" r="1.4"/></svg>Buyer</button>
+      <button id="roleSeller" aria-selected="false"><svg viewBox="0 0 24 24" class="btn-ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5 5.5 4h13L20 9.5"/><path d="M4 9.5h16v2a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0v-2z"/><path d="M5.5 13.5V20h13v-6.5"/></svg>Seller</button>
+    </div>
+    <p class="mute" id="roleHint" style="margin-top:0">Buyers shop and order. Sellers post products.</p>
+    <div id="signupFields">
+      <label for="authName">Your name</label>
+      <input id="authName" placeholder="Your name" autocomplete="off">
+    </div>
+    <label for="authPhone">Phone number / email</label>
+    <input id="authPhone" inputmode="email" placeholder="e.g. 0803 123 4567 or you@example.com" autocomplete="off">
+    <label for="authPass">Password (4+ characters)</label>
+    <input id="authPass" type="password" placeholder="Choose a password">
+    <p class="err" id="authErr" role="alert"></p>
+    <button class="primary" id="authGo">Log in as Buyer</button>
+    <button class="ghost" id="authClose" style="margin-top:10px">Cancel</button>
+  </div>
+</div>
+
+<!-- LOGOUT CONFIRM -->
+<div id="logoutWrap" hidden>
+  <div id="logoutBox" role="dialog" aria-modal="true" aria-labelledby="logoutTitle">
+    <h2 id="logoutTitle">Log out?</h2>
+    <p class="mute">Are you sure you want to log out?</p>
+    <div class="row"><button class="primary" id="logoutYes">Yes</button><button class="ghost" id="logoutNo">No</button></div>
+  </div>
+</div>
+
+<nav id="tabbar" aria-label="Main">
+  <button data-go="home" id="tabHome"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h4.5v-5.5h4V20H19v-9.5"/></svg></span>Home</button>
+  <button id="tabProducts"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5"/><path d="M12 12v9"/></svg></span>Products</button>
+  <button data-go="orders" id="tabOrders"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></span>Orders<span class="tdot" id="ordDot" hidden></span></button>
+  <button data-go="profile" id="tabProfile"><span class="i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></span>Profile</button>
+</nav>
+
+<button id="fab" aria-label="Talk to Talk-to-Sell" hidden><svg viewBox="0 0 24 24" class="btn-ic" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3.5"/></svg>Talk</button>
+
+<!-- VOICE ASSISTANT SHEET -->
+<section id="sheet" hidden aria-label="Voice assistant">
+  <p class="mute" id="vstat" role="status" aria-live="polite">Ready</p>
+  <p id="vq"></p>
+  <p id="heard" aria-live="polite"></p>
+  <p><span class="chipact" id="vchip" hidden></span></p>
+  <div class="row"><input id="vtype" placeholder="Or type here" aria-label="Type your answer"><button id="vsend" style="flex:none">Send</button></div>
+  <div class="row" style="margin-top:10px"><button id="vretry">Try again</button><button id="vclose">Close</button></div>
+  <p class="mute" style="margin-bottom:0">Say “proceed”, “cancel” or “back”.</p>
+</section>
+<div id="toast" role="status" hidden></div>
+
+<script>
+/* ============ Talk-to-Sell prototype ============ */
+const $=id=>document.getElementById(id);
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition; // feature detection
+const hasTTS='speechSynthesis' in window;
+
+/* --- Languages. rec = speech locale. Browser support for yo/ig/ha varies, and Pidgin has no locale (we use en-NG).
+   The Yoruba/Igbo/Hausa lines below are a first draft: have native speakers review them. --- */
+const L={
+ pcm:{n:'Pidgin',rec:'en-NG',ask:'Wetin you wan do?',desc:'Tell us wetin you dey sell, the price, and how many remain.',
+  read:t=>`You talk say: ${t}. Talk proceed, cancel or back.`,
+  post:p=>`You wan sell ${p.title}, ${p.price} Naira each. ${p.stock} pieces remain. E correct? Talk proceed to post am.`,
+  huh:'I no hear you well. Abeg try again.',ready:'Your shop don ready.',
+  alert:o=>`New order! Buyer don pay ₦${o.amt} for ${o.qty} ${o.item}. This na demo.`},
+ en:{n:'English',rec:'en-NG',ask:'What would you like to do?',desc:'Tell me what you are selling, the price, and how many remain.',
+  read:t=>`You said: ${t}. Say proceed, cancel or back.`,
+  post:p=>`You want to sell ${p.title} at ${p.price} Naira each. ${p.stock} pieces remain. Is that correct? Say proceed to post.`,
+  huh:'Sorry, I did not catch that. Please try again.',ready:'Your shop is ready.',
+  alert:o=>`New order! ${o.buyer} ordered ${o.qty} ${o.item} for ₦${o.amt}. This is a demo order.`},
+ yo:{n:'Yorùbá',rec:'yo-NG',ask:'Kí ni o fẹ́ ṣe?',desc:'Sọ ohun tí o ń tà, owó rẹ̀, àti iye tó kù.',
+  read:t=>`O sọ pé: ${t}. Sọ pé tẹ̀síwájú, fagilé, tàbí padà.`,
+  post:p=>`O fẹ́ ta ${p.title} ní ${p.price} náírà. ${p.stock} ló kù. Ṣé ó tọ́? Sọ pé tẹ̀síwájú.`,
+  huh:'Mi ò gbọ́ dáadáa. Jọ̀wọ́ tún gbìyànjú.',ready:'Ṣọ́ọ̀bù rẹ ti ṣetán.',
+  alert:o=>`Ìbéèrè tuntun! ${o.buyer} ra ${o.item} ${o.qty} fún ₦${o.amt}. Èyí jẹ́ àdánwò.`},
+ ig:{n:'Igbo',rec:'ig-NG',ask:'Gịnị ka ị chọrọ ime?',desc:'Gwa anyị ihe ị na-ere, ọnụ ahịa, na ọnụọgụ fọdụrụ.',
+  read:t=>`I kwuru: ${t}. Sị gaa n'ihu, kagbuo, ma ọ bụ laghachi.`,
+  post:p=>`Ị chọrọ ire ${p.title} na ₦${p.price}. ${p.stock} fọdụrụ. Ọ ziri ezi? Sị gaa n'ihu.`,
+  huh:'Anụghị m nke ọma. Biko nwaa ọzọ.',ready:'Ụlọ ahịa gị dị njikere.',
+  alert:o=>`Ọkwa ọhụrụ! ${o.buyer} zụrụ ${o.item} ${o.qty} maka ₦${o.amt}. Nke a bụ ọmụmaatụ.`},
+ ha:{n:'Hausa',rec:'ha-NG',ask:'Me kake so ka yi?',desc:'Gaya mana abin da kake sayarwa, farashi, da yawan da ya rage.',
+  read:t=>`Ka ce: ${t}. Ka ce ci gaba, soke, ko koma baya.`,
+  post:p=>`Kana so ka sayar da ${p.title} a kan ₦${p.price}. ${p.stock} ya rage. Daidai ne? Ka ce ci gaba.`,
+  huh:'Ban ji da kyau ba. Don Allah sake gwadawa.',ready:'Shagonka ya shirya.',
+  alert:o=>`Sabon oda! ${o.buyer} ya sayi ${o.item} ${o.qty} a kan ₦${o.amt}. Wannan gwaji ne.`}
+};
+const T=()=>L[S.lang];
+
+/* --- State (saved in this phone's browser only) --- */
+let S={lang:'pcm',products:[],orders:[],user:null};
+try{Object.assign(S,JSON.parse(localStorage.getItem('tts')||'{}'))}catch(e){}
+if(!Array.isArray(S.products))S.products=[];
+if(S.voice===undefined)S.voice=true;
+if(S.ts===undefined)S.ts=0;
+if(typeof S.hc!=='boolean')S.hc=false;
+function applyA11y(){const app=$('app');if(app){app.classList.toggle('zx1',S.ts===1);app.classList.toggle('zx2',S.ts===2)}document.body.classList.toggle('hc',!!S.hc)}
+
+/* --- Accounts database (device-local; this prototype has no backend server) --- */
+let Users=[],dbError=false,storageOK=true;
+try{localStorage.setItem('tts_probe','1');localStorage.removeItem('tts_probe')}catch(e){storageOK=false}
+const normContact=c=>{c=(c||'').trim();if(!c)return'';
+  if(c.includes('@'))return c.toLowerCase();
+  let d=c.replace(/\D/g,'');
+  if(/^234\d{10}$/.test(d))d='0'+d.slice(3);
+  else if(/^\d{10}$/.test(d)&&d.charAt(0)!=='0')d='0'+d;
+  return d};
+const findUser=contact=>{const n=normContact(contact);if(!n)return null;return Users.find(u=>u.norm===n)||null};
+const mkPid=()=>'p_'+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36);
+function loadDB(){
+  try{const a=JSON.parse(localStorage.getItem('tts_users')||'[]');Users=Array.isArray(a)?a:[]}
+  catch(e){Users=[];if(storageOK)dbError=true}
+  Users.forEach(u=>{if(!u||typeof u!=='object')return;
+    if(!Array.isArray(u.products))u.products=[];
+    if(u.product&&u.product.title&&!u.products.length)u.products.push(Object.assign({id:mkPid()},u.product));
+    delete u.product;
+    if(!Array.isArray(u.orders))u.orders=[];
+    if(!u.lang)u.lang='pcm';
+    if(!u.norm&&u.contact)u.norm=normContact(u.contact)});
+  persistDB();
+  const importRec=u=>{if(!u)return;const contact=u.phone||u.contact;const norm=normContact(contact);
+    if(!norm||Users.some(x=>x.norm===norm))return;
+    const prods=Array.isArray(u.products)?u.products.slice():[];
+    if(!prods.length&&u.product&&u.product.title)prods.push(Object.assign({id:mkPid()},u.product));
+    Users.push({id:u.id||('u_'+Math.random().toString(36).slice(2)),name:u.name||'Seller',contact:contact,norm:norm,pass:u.pass||'',role:u.role||'seller',createdAt:0,
+      products:prods,orders:Array.isArray(u.orders)?u.orders:[],lang:u.lang||'pcm'})};
+  try{importRec(JSON.parse(localStorage.getItem('tts_user')||'null'))}catch(e){}
+  importRec(S.user);
+}
+function persistDB(){try{localStorage.setItem('tts_users',JSON.stringify(Users));return true}catch(e){return false}}
+function persistSession(){try{localStorage.setItem('tts_session',S.user?S.user.id:'')}catch(e){}}
+function pushUser(){if(sessionOn&&S.user){S.user.products=S.products;S.user.orders=S.orders;S.user.lang=S.lang;persistDB()}}
+function pullUser(){if(sessionOn&&S.user){S.products=(Array.isArray(S.user.products)?S.user.products:[]);S.orders=(Array.isArray(S.user.orders)?S.user.orders:[]);S.lang=(S.user.lang||'pcm')}}
+const shopName=()=>(S.user&&S.user.name)?S.user.name+'’s Shop':'My Shop';
+loadDB();
+try{const sid=localStorage.getItem('tts_session');
+  if(sid){S.user=Users.find(u=>u.id===sid)||null}
+  else if(sid===null){const cand=S.user&&(S.user.phone||S.user.contact)?findUser(S.user.phone||S.user.contact):null;
+    if(cand)S.user=cand;else S.user=(S.user&&S.user.phone)?S.user:null}
+  else{S.user=null}
+}catch(e){if(!S.user||!S.user.phone)S.user=null}
+let sessionOn=!!S.user;
+if(S.user){
+  if((!Array.isArray(S.user.products)||!S.user.products.length)&&S.products&&S.products.length)S.user.products=S.products;
+  if(S.product&&S.product.title&&!(S.user.products||[]).length)S.user.products=[Object.assign({id:mkPid()},S.product)];
+  if((!Array.isArray(S.user.orders)||!S.user.orders.length)&&S.orders&&S.orders.length)S.user.orders=S.orders;
+  if(!S.user.lang&&S.lang)S.user.lang=S.lang;
+  if(!Array.isArray(S.user.products))S.user.products=[];
+  if(!Array.isArray(S.user.orders))S.user.orders=[];
+  persistDB();
+}
+pullUser();
+const save=()=>{pushUser();try{localStorage.setItem('tts',JSON.stringify(S))}catch(e){toast('Could not save the photo on this phone, but the demo still works.')}};
+let draft={title:'',desc:'',price:0,stock:0,photo:''};
+const STAT=['New','Packed','Out for delivery','Delivered'];
+const naira=n=>'₦'+Number(n||0).toLocaleString('en-NG');
+
+/* Placeholder empty-image box (plain blue-white with centered "image" text) */
+const PLACEHOLDER='data:image/svg+xml;utf8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300"><rect width="400" height="300" fill="#EAF1FB"/><text x="200" y="160" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" fill="#8AA0C2">image</text></svg>`);
+
+function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3200)}
+
+/* --- Navigation --- */
+const TITLES={welcome:'Talk-to-Sell',home:'My shop',add:'Add product',proc:'Checking',review:'Review',shop:'My Shop',buy:'Checkout',alert:'New order',orders:'Orders',lang:'Language',market:'Browse products',view:'Product',profile:'My profile'};
+let cur='',stack=[];
+const isBuyer=()=>sessionOn&&!!S.user&&S.user.role==='buyer';
+const homeFor=()=>(isBuyer()?'market':(S.user?'home':'welcome'));
+function go(id,push=true){
+  if((id==='add'||id==='proc'||id==='review')&&isBuyer()){toast('Posting products is for Sellers. Your account is a Buyer — browse the market instead.');id='market';push=false}
+  if(id==='profile'&&!S.user){toast('Sign up or log in to manage your profile first.');openAuth('signup');return}
+  if(push&&cur&&cur!==id)stack.push(cur);
+  cur=id;
+  document.querySelectorAll('.screen').forEach(s=>s.hidden=s.id!=='s-'+id);
+  $('back').hidden=(id==='home'||id==='welcome');$('fab').hidden=(id==='home'||id==='welcome')||!$('sheet').hidden;
+  $('ttl').textContent=TITLES[id]||'Talk-to-Sell';scrollTo(0,0);render(id);
+}
+function goBack(){stopAudio();go(stack.pop()||homeFor(),false)}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{stopAudio();go(b.dataset.go)});
+$('back').onclick=goBack;
+$('tabHome').onclick=()=>{stopAudio();go(isBuyer()?'market':'home')};
+$('tabProducts').onclick=()=>{stopAudio();go(isBuyer()?'market':'shop')};
+
+/* --- Login / Signup (demo only, stays on this phone) --- */
+let authMode='login',authRole='buyer';
+function saveUser(){try{localStorage.setItem('tts_user',JSON.stringify(S.user))}catch(e){}}
+function updateAuthUI(){
+  const logged=sessionOn&&!!S.user;
+  $('authBtns').hidden=logged;
+  if($('langPill'))$('langPill').hidden=!logged;
+}
+function setActiveTab(id){
+  ['tabHome','tabProducts','tabOrders','tabProfile'].forEach(tid=>{const b=$(tid);if(!b)return;
+    if(tid===id){b.classList.add('on');b.setAttribute('aria-current','page')}else{b.classList.remove('on');b.removeAttribute('aria-current')}});
+}
+function tabFor(id){
+  if(id==='home')return'tabHome';
+  if(id==='shop'||id==='view'||id==='add'||id==='proc'||id==='review'||id==='buy')return'tabProducts';
+  if(id==='market')return isBuyer()?'tabHome':'tabProducts';
+  if(id==='orders'||id==='alert')return'tabOrders';
+  if(id==='profile'||id==='lang')return'tabProfile';
+  return null;
+}
+function doLogout(){sessionOn=false;S.user=null;S.products=[];S.orders=[];persistSession();save();stopAudio();go('welcome',false);stack=[];updateAuthUI();toast('Logged out. Your account is saved, so you can log back in anytime.')}
+function setRole(r){
+  authRole=r;
+  $('roleBuyer').setAttribute('aria-selected',r==='buyer');
+  $('roleSeller').setAttribute('aria-selected',r==='seller');
+  $('roleHint').textContent=r==='buyer'?'Buyers shop and order. No product needed.':'Sellers post products and get orders.';
+  $('authGo').textContent=(authMode==='login'?'Log in as ':'Sign up as ')+(r==='buyer'?'Buyer':'Seller');
+}
+function openAuth(mode,role){
+  authMode=mode||'login';if(role)authRole=role;
+  $('authWrap').hidden=false;$('authErr').textContent='';
+  $('signupFields').hidden=authMode==='login';
+  $('authTitle').textContent=authMode==='login'?'Log in':'Create account';
+  setRole(authRole);
+  $('authWrap').scrollTop=0;$('authBox').scrollTop=0;
+  setTimeout(()=>{$(authMode==='login'?'authPhone':'authName').focus();$('authGo').scrollIntoView({block:'nearest'})},80);
+}
+function closeAuth(){$('authWrap').hidden=true;$('authPass').value='';$('authErr').textContent=''}
+function goAfterLogin(){
+  if(S.user&&S.user.role==='buyer'){go('market')}else{go('home')}
+}
+const isEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+function doAuth(){
+  const name=$('authName').value.trim(),contact=$('authPhone').value.trim(),pass=$('authPass').value;
+  if(authMode==='signup'&&!name){$('authErr').textContent='Please enter your name.';return}
+  if(contact.includes('@')){if(!isEmail(contact)){$('authErr').textContent='That email address does not look complete. Check and try again.';return}}
+  else if(normContact(contact).replace(/\D/g,'').length<7){$('authErr').textContent='Enter a valid Nigerian phone number / email address.';return}
+  if(pass.length<4){$('authErr').textContent='Password needs at least 4 characters.';return}
+  if(authMode==='signup'){
+    if(findUser(contact)){$('authErr').textContent='This phone number / email is already registered. Please log in with your password instead.';return}
+    const rec={id:'u_'+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36),name:name,contact:contact,norm:normContact(contact),pass:pass,role:authRole,createdAt:Date.now(),
+      products:Array.isArray(S.products)?S.products:[],orders:Array.isArray(S.orders)?S.orders:[],lang:S.lang||'pcm'};
+    Users.push(rec);
+    const kept=persistDB();
+    S.user=rec;sessionOn=true;pullUser();saveUser();save();persistSession();
+    closeAuth();updateAuthUI();goAfterLogin();
+    toast('Welcome, '+name+'! Registration successful.'+(kept?'':' (Saved for this visit only: browser storage is blocked.)'));
+  }else{
+    const rec=findUser(contact);
+    if(!rec){
+      if(!Users.length){$('authErr').textContent='No accounts are saved on this device yet.'+(!storageOK?' Browser storage is blocked here, so accounts cannot be kept on this device.':' If you registered before, the saved data may have been cleared (for example by reloading this preview) or you may be on a different browser.')+' Please sign up to create your account.';return}
+      $('authErr').textContent='No account found with this phone number / email on this device. Check it for typos, or sign up if this is a new device.';return}
+    if(pass!==rec.pass){$('authErr').textContent='Wrong password for this account. Try again.';return}
+    rec.role=authRole;S.user=rec;sessionOn=true;pullUser();saveUser();save();persistDB();persistSession();
+    closeAuth();updateAuthUI();goAfterLogin();toast('Welcome back, '+rec.name+'! Logged in as a '+(authRole==='buyer'?'Buyer':'Seller')+'.');
+  }
+}
+$('loginBtn').onclick=()=>openAuth('login');$('signupBtn').onclick=()=>openAuth('signup');
+$('heroLogin').onclick=()=>openAuth('login');$('heroSignup').onclick=()=>openAuth('signup');
+$('roleBuyer').onclick=()=>setRole('buyer');$('roleSeller').onclick=()=>setRole('seller');
+$('authGo').onclick=doAuth;$('authClose').onclick=closeAuth;
+['authName','authPhone','authPass'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter')doAuth()}));
+$('authWrap').addEventListener('click',e=>{if(e.target.id==='authWrap')closeAuth()});
+if($('langPill'))$('langPill').onclick=()=>{stopAudio();go('profile')};
+if($('profileLogout'))$('profileLogout').onclick=()=>{$('logoutWrap').hidden=false};
+$('logoutYes').onclick=()=>{$('logoutWrap').hidden=true;doLogout()};
+$('logoutNo').onclick=()=>{$('logoutWrap').hidden=true};
+$('logoutWrap').addEventListener('click',e=>{if(e.target.id==='logoutWrap')$('logoutWrap').hidden=true});
+$('guestBtn').onclick=()=>{go('home');toast('Guest mode — sign up to save your shop name.')};
+$('welcomeStart').onclick=()=>{if(sessionOn&&S.user)goAfterLogin();else if(Users.length)openAuth('login');else openAuth('signup')};
+function renderProfile(){if(!S.user)return;const nm=S.user.name||'';
+  $('pfAvatar').textContent=((nm.charAt(0)||'?').toUpperCase());
+  $('pfShop').textContent=shopName();
+  $('pfRole').textContent=(S.user.role==='buyer'?'Buyer':'Seller')+' • '+(S.products||[]).length+' products';
+  $('pfName').value=nm;$('pfContact').textContent=S.user.contact||'';
+  ['tz0','tz1','tz2'].forEach((id,i)=>{if($(id))$(id).setAttribute('aria-selected',S.ts===i)});
+  if($('voiceTgl'))$('voiceTgl').setAttribute('aria-pressed',S.voice!==false);
+  if($('voiceTick'))$('voiceTick').textContent=S.voice===false?'Off':'On';
+  if($('hcTgl'))$('hcTgl').setAttribute('aria-pressed',!!S.hc);
+  if($('hcTick'))$('hcTick').textContent=S.hc?'On':'Off'}
+$('pfSave').onclick=()=>{const v=$('pfName').value.trim();
+  if(!S.user){toast('Sign up or log in first.');return}
+  if(!v){toast('Enter a display name.');return}
+  S.user.name=v;save();render('profile');toast('Profile saved. Your shop is now '+shopName()+'.')};
+function setTextSize(n){S.ts=n;save();applyA11y();render('profile')}
+if($('tz0'))$('tz0').onclick=()=>setTextSize(0);
+if($('tz1'))$('tz1').onclick=()=>setTextSize(1);
+if($('tz2'))$('tz2').onclick=()=>setTextSize(2);
+if($('voiceTgl'))$('voiceTgl').onclick=()=>{S.voice=(S.voice===false);save();applyA11y();render('profile');toast(S.voice===false?'Voice responses off.':'Voice responses on.')};
+if($('hcTgl'))$('hcTgl').onclick=()=>{S.hc=!S.hc;save();applyA11y();render('profile')};
+
+function render(id){
+  updateAuthUI();
+  setActiveTab(tabFor(id));
+  const newCount=S.orders.filter(o=>o.status==='New').length;
+  if($('ordDot')){$('ordDot').hidden=!newCount;$('ordDot').textContent=newCount}
+  if(id==='home'){$('stProd').textContent=S.products.length;$('stNew').textContent=S.orders.filter(o=>o.status==='New').length;$('stLang').textContent=T().n;
+    if($('homeShopName'))$('homeShopName').textContent=shopName();
+    if($('homeTap'))$('homeTap').textContent=T().ask;
+    $('ordBadge').hidden=!S.orders.length;$('ordBadge').textContent=S.orders.length;
+    if($('dashShopName'))$('dashShopName').textContent=shopName()}
+  if(id==='add')$('addPhoto').src=draft.photo||PLACEHOLDER;
+  if(id==='review'){$('rvPhoto').src=draft.photo||PLACEHOLDER;$('rvTitle').value=draft.title;$('rvDesc').value=draft.desc;$('rvPrice').value=draft.price;$('rvStock').value=draft.stock;
+    $('rvWarn').hidden=!!(draft.price>0&&draft.stock>0);
+    if($('rvHead'))$('rvHead').textContent=editingId?'Edit product':'Check your product';
+    $('yes').textContent=editingId?'SAVE CHANGES':'YES, POST AM'}
+  if(id==='shop'){if($('shopTitle'))$('shopTitle').textContent=shopName();$('ttl').textContent=shopName();
+    const ps=S.products||[];$('shopEmpty').hidden=ps.length>0;$('shopFull').hidden=!ps.length;
+    if(ps.length){const box=$('shopProdList');box.innerHTML='';
+      ps.forEach(p=>{const c=document.createElement('div');c.className='card sprod';
+        const top=document.createElement('div');top.className='sprow';
+        const im=document.createElement('img');im.className='thumb';im.src=p.photo||PLACEHOLDER;im.alt='Product photo';
+        const tx=document.createElement('div');tx.className='spinfo';
+        const t=document.createElement('b');t.textContent=p.title;
+        const s=document.createElement('div');s.className='mute';s.textContent=naira(p.price)+' • '+(p.stock>0?p.stock+' left':'Sold out');
+        tx.appendChild(t);tx.appendChild(s);top.appendChild(im);top.appendChild(tx);c.appendChild(top);
+        const row=document.createElement('div');row.className='row';row.style.marginTop='10px';
+        const be=document.createElement('button');be.textContent='Edit';be.onclick=()=>editProduct(p.id);
+        const bd=document.createElement('button');bd.textContent='Delete';bd.onclick=()=>deleteProduct(p.id);
+        const bs=document.createElement('button');bs.textContent='Share';bs.onclick=()=>shareProduct(p.id);
+        row.appendChild(be);row.appendChild(bd);row.appendChild(bs);c.appendChild(row);box.appendChild(c)})}}
+  if(id==='buy'){const t=buyTarget();
+    if(!t||!t.prod){toast('That item is no longer available.');go('market',false);return}
+    $('byTitle').textContent=t.prod.title;$('byPrice').textContent=naira(t.prod.price)+' each • '+t.prod.stock+' available';$('byErr').textContent='';
+    if(!$('buyer').value.trim()&&S.user&&S.user.name)$('buyer').value=S.user.name;calcTotal()}
+  if(id==='orders'){const l=$('ordList');l.innerHTML='';$('ordEmpty').hidden=!!S.orders.length;$('trackVoice').hidden=!S.orders.length;
+    const rev=S.orders.reduce((a,o)=>a+(+o.amt||0),0),units=S.orders.reduce((a,o)=>a+(+o.qty||0),0),done=S.orders.filter(o=>o.status>=3).length;
+    $('salesTitle').textContent=isBuyer()?'My purchases':'Sales summary';
+    $('salesRev').textContent=naira(rev);
+    $('salesLine').textContent=units+' items • '+S.orders.length+' orders • '+done+' delivered';
+    const ob=$('ordEmpty').querySelector('button');
+    if(ob){if(isBuyer()){ob.textContent='Browse products';ob.onclick=()=>{stopAudio();go('market')}}else{ob.textContent='Open my shop';ob.onclick=()=>{stopAudio();go('shop')}}}
+    S.orders.slice().reverse().forEach(o=>{const c=document.createElement('div');c.className='card';
+      c.innerHTML=`<b></b><p class="mute"></p><p><span class="st"></span> <span class="mute">(demo status)</span></p><div class="row"><button class="nx">Next step</button><button class="rd">Read status</button></div><div class="row" style="margin-top:8px"><button class="msg">Message</button></div>`;
+      c.querySelector('b').textContent=`${o.qty} × ${o.item} — ${naira(o.amt)}`;c.querySelector('p').textContent=`Buyer: ${o.buyer} • Order #${o.id}`;
+      c.querySelector('.st').textContent=STAT[o.status];
+      const nx=c.querySelector('.nx');nx.disabled=o.status>=3;nx.onclick=()=>{o.status++;save();render('orders')};
+      c.querySelector('.rd').onclick=()=>speakPlain(trackText(o));
+      const mb=c.querySelector('.msg');mb.textContent=isBuyer()?'Message seller':'Message buyer';
+      mb.onclick=()=>{const who=isBuyer()?(o.seller||'Seller'):(o.buyer||'Buyer');
+        const m=isBuyer()?('Hello '+who+'! About my order #'+o.id+' ('+o.qty+' x '+o.item+', '+naira(o.amt)+'). From Talk-to-Sell demo.')
+          :('Hello '+who+'! About your order #'+o.id+' ('+o.qty+' x '+o.item+', '+naira(o.amt)+') from '+shopName()+'. From Talk-to-Sell demo.');
+        window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank')};
+      l.appendChild(c)})}
+  if(id==='alert'){const o=S.orders[S.orders.length-1];$('alAmt').textContent=naira(o.amt);$('alTxt').textContent=`${o.qty} × ${o.item}`;$('alBuyer').textContent=`From ${o.buyer} • Demo status: ${STAT[o.status]}`}
+  if(id==='lang'){const l=$('langList');l.innerHTML='';Object.entries(L).forEach(([k,v])=>{const b=document.createElement('button');b.className='lang';b.setAttribute('aria-pressed',k===S.lang);
+    b.innerHTML=`<span>${v.n}</span><span class="tick">${k===S.lang?'✓ Selected':'Select'}</span>`;b.onclick=()=>{S.lang=k;save();toast(v.n+' selected');render('lang')};l.appendChild(b)})}
+  if(id==='market')renderMarket();
+  if(id==='profile')renderProfile();
+}
+
+/* --- Parsing spoken/typed text into product fields (simple rules, always editable) --- */
+const W={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,fifteen:15,twenty:20,thirty:30,forty:40,fifty:50};
+const isNum=t=>/^\d[\d,]*$/.test(t)||W[t]||t==='hundred'||t==='thousand'||t==='and';
+function words(a){let tot=0,cur=0;a.forEach(t=>{if(/^\d/.test(t))cur+=parseInt(t.replace(/,/g,''));else if(W[t])cur+=W[t];else if(t==='hundred')cur=(cur||1)*100;else if(t==='thousand'){tot+=(cur||1)*1000;cur=0}});return tot+cur}
+function parseText(raw){
+  const n=raw.toLowerCase().replace(/[.!?]/g,' ').replace(/\s+/g,' ').trim();const tk=n.split(' ');let price=0,stock=0;
+  let m=n.match(/(?:₦|\bn)\s?(\d[\d,]*)/);
+  if(m)price=parseInt(m[1].replace(/,/g,''));
+  else{const i=tk.findIndex(t=>t.startsWith('naira'));if(i>0){const g=[];for(let j=i-1;j>=0&&isNum(tk[j]);j--)g.unshift(tk[j]);price=words(g)}}
+  m=n.match(/(\d+|[a-z]+)\s+(?:pieces?|pcs|units?|remain|left)/);if(m)stock=/^\d+$/.test(m[1])?+m[1]:(W[m[1]]||0);
+  const parts=raw.split(/[,.]/).map(s=>s.trim()).filter(Boolean);
+  let first=(parts[0]||'').replace(/^(dis|this|the|my|i dey sell|i want to sell|sell)\s+/i,'');let title=first,rest='';
+  const k=first.search(/\s(na|is|dey)\s/i);if(k>0){title=first.slice(0,k);rest=first.slice(k).replace(/^\s(na|is|dey)\s/i,'')}
+  const d=[rest,...parts.slice(1)].filter(s=>s&&!/naira|piece|remain|left|₦/i.test(s));
+  const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+  return{title:cap(title.trim()),desc:cap(d.join(', ')),price,stock}
+}
+function fillFrom(txt){Object.assign(draft,parseText(txt))}
+const SAMPLE_TXT='Dis Ankara wrapper na pure cotton, complete six yards, six thousand Naira each, three colors dey. Three pieces remain.';
+function useSample(){$('typed').value=SAMPLE_TXT;Object.assign(draft,{title:'Ankara wrapper',desc:'Pure cotton, six yards, available in three colours',price:6000,stock:3})}
+
+/* --- Photo --- */
+function loadPhoto(f){if(!f)return;const r=new FileReader();r.onload=()=>{draft.photo=r.result;$('addPhoto').src=r.result};r.readAsDataURL(f)}
+$('cam').onchange=e=>loadPhoto(e.target.files[0]);$('file').onchange=e=>loadPhoto(e.target.files[0]);
+
+/* --- Manual add flow --- */
+$('sample').onclick=()=>{editingId=null;useSample();$('addErr').textContent='';toast('Sample details added')};
+$('micAdd').onclick=()=>{editingId=null;startVoice('add')};
+$('goProc').onclick=()=>{const t=$('typed').value.trim();
+  if(!t&&!draft.title){$('addErr').textContent='Add some details first: type them, speak, or use the sample.';return}
+  if(t){editingId=null;if(!(draft.title&&t===SAMPLE_TXT))fillFrom(t)}$('addErr').textContent='';process()};
+let pt;function process(){go('proc');let p=0;$('barI').style.width='0';$('procTxt').textContent='Reading your details…';
+  pt=setInterval(()=>{p+=10;$('barI').style.width=p+'%';$('bar').setAttribute('aria-valuenow',p);if(p>=60)$('procTxt').textContent='Finding price and stock…';
+    if(p>=100){clearInterval(pt);go('review',false)}},170)}
+$('procCancel').onclick=()=>{clearInterval(pt);go('add',false)};
+
+/* --- Review --- */
+const readDraft=()=>{draft.title=$('rvTitle').value.trim();draft.desc=$('rvDesc').value.trim();draft.price=Math.max(0,parseInt($('rvPrice').value.replace(/\D/g,''))||0);draft.stock=Math.max(0,parseInt($('rvStock').value.replace(/\D/g,''))||0)};
+$('pMinus').onclick=()=>{readDraft();draft.price=Math.max(0,draft.price-500);$('rvPrice').value=draft.price;render('review')};
+$('pPlus').onclick=()=>{readDraft();draft.price+=500;$('rvPrice').value=draft.price;render('review')};
+$('sMinus').onclick=()=>{readDraft();draft.stock=Math.max(0,draft.stock-1);$('rvStock').value=draft.stock;render('review')};
+$('sPlus').onclick=()=>{readDraft();draft.stock++;$('rvStock').value=draft.stock;render('review')};
+$('play').onclick=()=>{readDraft();const t=T().post(draft);$('rbText').textContent=t;speakPlain(t)};
+$('stopPlay').onclick=stopAudio;
+$('change').onclick=()=>{$('rvTitle').focus();toast('Edit anything above, then post am.')};
+$('yes').onclick=postIt;
+let editingId=null;
+function postIt(){readDraft();
+  if(!draft.title||draft.price<1||draft.stock<1){$('rvWarn').hidden=false;$('rvWarn').textContent='Add a product name, a price above ₦0 and at least 1 piece before you post.';return}
+  S.products=Array.isArray(S.products)?S.products:[];
+  if(editingId){
+    const ex=S.products.find(p=>p&&p.id===editingId);
+    if(ex)Object.assign(ex,{title:draft.title,desc:draft.desc,price:draft.price,stock:draft.stock,photo:draft.photo||ex.photo});
+    editingId=null;save();go('shop');toast('Product updated.');
+  }else{
+    S.products.push({id:mkPid(),title:draft.title,desc:draft.desc,price:draft.price,stock:draft.stock,photo:draft.photo||'',createdAt:Date.now()});
+    save();go('shop');speakPlain(T().ready);
+  }}
+function editProduct(id){const p=(S.products||[]).find(x=>x&&x.id===id);if(!p)return;
+  editingId=id;draft={title:p.title,desc:p.desc||'',price:p.price,stock:p.stock,photo:p.photo||''};
+  $('typed').value='';go('review')}
+function deleteProduct(id){const p=(S.products||[]).find(x=>x&&x.id===id);if(!p)return;
+  if(!confirm('Delete "'+p.title+'" from your shop?'))return;
+  S.products=(S.products||[]).filter(x=>x&&x.id!==id);save();render('shop');toast('Product deleted.')}
+function shareProduct(id){const p=(S.products||[]).find(x=>x&&x.id===id);if(!p)return;
+  const m=shopName()+': '+p.title+' – '+naira(p.price)+'. (Demo link, not a live shop) '+demoLink();
+  try{if(navigator.share)navigator.share({title:shopName(),text:m}).catch(()=>{});else window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank')}catch(e){window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank')}}
+function newProduct(){editingId=null;draft={title:'',desc:'',price:0,stock:0,photo:''};$('typed').value='';$('cam').value='';$('file').value='';go('add')}
+
+/* --- Storefront, share, buy --- */
+const demoLink=()=>location.href.split('#')[0]+'#demo-shop';
+const shareText=()=>{const ps=S.products||[];const first=ps[0];
+  return shopName()+(first?': '+first.title+' – '+naira(first.price):' (demo shop)')+'. '+(ps.length>1?ps.length+' items available. ':'')+'(Demo link, not a live shop) '+demoLink()};
+$('share').onclick=async()=>{if(navigator.share){try{await navigator.share({title:shopName(),text:shareText()})}catch(e){}}else window.open('https://wa.me/?text='+encodeURIComponent(shareText()),'_blank')};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(demoLink());toast('Demo link copied')}catch(e){prompt('Copy this demo link:',demoLink())}};
+if($('addAnother'))$('addAnother').onclick=newProduct;
+$('readShop').onclick=()=>{const ps=S.products||[];
+  speakPlain(shopName()+'. '+ps.length+(ps.length===1?' product.':' products.')+(ps[0]?(' '+ps[0].title+'. '+(ps[0].desc||'')+'. '+ps[0].price+' Naira.') : ''))};
+const qv=()=>Math.max(1,parseInt($('qty').value)||1);
+function calcTotal(){const t=buyTarget();if(t&&t.prod)$('byTotal').textContent='Total '+naira(qv()*t.prod.price)}
+$('qMinus').onclick=()=>{$('qty').value=Math.max(1,qv()-1);calcTotal()};$('qPlus').onclick=()=>{$('qty').value=qv()+1;calcTotal()};$('qty').oninput=calcTotal;
+$('place').onclick=()=>{const q=qv(),t=buyTarget();
+  if(!t||!t.prod){$('byErr').textContent='That item is no longer available.';return}
+  const p=t.prod;
+  if(q>p.stock){$('byErr').textContent=`Only ${p.stock} remain. Reduce the quantity.`;return}
+  if(!$('buyer').value.trim()){$('byErr').textContent='Enter the buyer name.';return}
+  p.stock-=q;
+  const sellerName=t.rec&&t.rec.name?t.rec.name+'’s Shop':shopName();
+  const ord={id:1000+S.orders.length+1,buyer:$('buyer').value.trim(),item:p.title,qty:q,amt:q*p.price,status:0,sellerId:t.rec?t.rec.id:null,seller:sellerName};
+  S.orders.push(ord);
+  if(t.rec&&(!S.user||t.rec.id!==S.user.id)){t.rec.orders=Array.isArray(t.rec.orders)?t.rec.orders:[];t.rec.orders.push(Object.assign({},ord));persistDB()}
+  save();
+  stack=[homeFor()];go('alert',false);chime();toast('Simulated order placed')};
+$('readAlert').onclick=()=>{const o=S.orders[S.orders.length-1];speakPlain(T().alert(o))};
+$('stopAlert').onclick=stopAudio;
+$('trackVoice').onclick=()=>speakPlain(trackText(S.orders[S.orders.length-1]));
+const trackText=o=>`Order ${o.id}: ${o.qty} ${o.item} for ${o.buyer}. Status: ${STAT[o.status]}. This is a demo status.`;
+$('reset').onclick=()=>{if(confirm('Reset the demo and delete the product and orders on this phone?')){try{localStorage.removeItem('tts')}catch(e){}location.reload()}};
+
+/* --- Buyer marketplace (browse every seller's posted product) --- */
+let viewOwner=null,viewProd=null,activeBuy=null;
+const listings=()=>Users.filter(u=>u&&u.name).flatMap(u=>((Array.isArray(u.products)?u.products:[]).filter(p=>p&&p.title).map(p=>({owner:u,p}))));
+function findListing(ownerId,prodId){const u=Users.find(x=>x&&x.id===ownerId);if(!u)return null;
+  const ps=Array.isArray(u.products)?u.products:[];
+  const p=(prodId&&ps.find(x=>x&&x.id===prodId))||ps[0]||null;
+  return p?{owner:u,p}:null}
+function renderMarket(){
+  if($('mkWho'))$('mkWho').textContent=S.user?('Shopping as '+S.user.name):'Shopping as guest';
+  if($('mkWhoSub'))$('mkWhoSub').textContent=S.user?('Role: '+(S.user.role==='buyer'?'Buyer':'Seller')):'Sign up to place orders';
+  const q=(($('searchInput')&&$('searchInput').value)||'').toLowerCase().trim();
+  const all=listings();
+  const list=all.filter(x=>!q||((x.p.title||'')+' '+((x.p.desc)||'')+' '+x.owner.name).toLowerCase().includes(q));
+  const box=$('marketList');box.innerHTML='';$('marketEmpty').hidden=list.length>0;
+  list.forEach(x=>{
+    const b=document.createElement('button');b.className='mitem';
+    const ic=document.createElement('span');ic.className='ic';ic.textContent=(x.owner.name||'?').charAt(0).toUpperCase();
+    const tx=document.createElement('span');const t=document.createElement('b');t.textContent=x.p.title;
+    const s=document.createElement('small');
+    s.textContent=(x.owner.name+'’s Shop')+' • '+naira(x.p.price)+' • '+(x.p.stock>0?x.p.stock+' left':'Sold out');
+    tx.appendChild(t);tx.appendChild(s);
+    const badge=document.createElement('span');badge.className='badge';badge.textContent='View';
+    b.appendChild(ic);b.appendChild(tx);b.appendChild(badge);
+    b.onclick=()=>goView(x.owner.id,x.p.id);box.appendChild(b)})}
+function goView(ownerId,prodId){
+  const found=findListing(ownerId,prodId);
+  if(!found){toast('That item is no longer available.');renderMarket();return}
+  const u=found.owner,p=found.p;viewOwner=u.id;viewProd=p.id;
+  $('vwShop').textContent=u.name+'’s Shop';
+  $('vwPhoto').src=p.photo||PLACEHOLDER;
+  $('vwTitle').textContent=p.title;
+  $('vwDesc').textContent=p.desc||'';
+  $('vwPrice').textContent=naira(p.price);
+  $('vwStock').textContent=p.stock>0?p.stock+' pieces remain':'Sold out';
+  $('vwBuy').disabled=p.stock<1;
+  go('view')}
+function contactSeller(ownerId,prodId){
+  const found=findListing(ownerId,prodId||viewProd);
+  const u=found?found.owner:Users.find(x=>x&&x.id===ownerId);
+  const p=found?found.p:(u&&u.products&&u.products[0]);
+  if(!u||!p){toast('That item is no longer available.');return}
+  const msg='Hello '+(u.name+'’s Shop')+'! I want to ask about "'+p.title+'" ('+naira(p.price)+'). From Talk-to-Sell demo.';
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')}
+function buyTarget(){
+  if(activeBuy&&activeBuy.ownerId){
+    const found=findListing(activeBuy.ownerId,activeBuy.prodId);
+    if(found)return{rec:found.owner,prod:found.p};
+  }
+  const mine=(S.products||[])[0];
+  if(mine)return{rec:S.user,prod:mine};
+  return null;
+}
+$('searchInput').oninput=renderMarket;
+$('searchMic').onclick=voiceSearch;
+$('vwBuy').onclick=()=>{if(!viewOwner){toast('That item is no longer available.');return}activeBuy={ownerId:viewOwner,prodId:viewProd};$('qty').value='1';$('buyer').value='';go('buy')};
+$('vwRead').onclick=()=>{const found=findListing(viewOwner,viewProd);
+  if(!found){toast('That item is no longer available.');return}
+  speakPlain(found.p.title+'. '+(found.p.desc||'')+'. '+found.p.price+' Naira. '+found.p.stock+' pieces remain. From '+found.owner.name+' shop.')};
+$('vwContact').onclick=()=>contactSeller(viewOwner,viewProd);
+
+/* --- Sound --- */
+function chime(){try{const a=new(window.AudioContext||window.webkitAudioContext)();[880,1175].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*.2;o.frequency.value=f;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.start(t);o.stop(t+.5)})}catch(e){}}
+let sid=0; // session id: lets us ignore late callbacks after the user closes the voice sheet
+function stopAudio(){if(hasTTS)speechSynthesis.cancel()}
+function say(t,cb){const my=sid;$('vq').textContent=t;$('vstat').textContent='Speaking…';
+  if(S.voice===false){$('vstat').textContent='Voice responses are off. Read the text above.';setTimeout(()=>{if(my===sid&&cb)cb()},300);return}
+  if(!hasTTS){$('vstat').textContent='Audio not supported here. Read the text above.';setTimeout(()=>my===sid&&cb&&cb(),900);return}
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=T().rec;
+  const v=speechSynthesis.getVoices().find(v=>v.lang.replace('_','-').toLowerCase().startsWith(u.lang.slice(0,2)));if(v)u.voice=v;
+  const done=()=>{if(my===sid&&cb)cb()};u.onend=done;u.onerror=done;speechSynthesis.speak(u)}
+function speakPlain(t){if(S.voice===false){toast(t);return}if(!hasTTS){toast('Read-aloud is not supported in this browser.');$('rbText')&&($('rbText').textContent=t);return}stopAudio();const u=new SpeechSynthesisUtterance(t);u.lang=T().rec;speechSynthesis.speak(u);toast(t)}
+
+/* ============ VOICE ASSISTANT ============
+   ask → user speaks → read back what we heard → user says proceed / cancel / back → act */
+let rec=null,pending=null,lastTurn=null,lastHeard='',lastHeardAt=0,talkTok=null;
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9' ]/g,' ');
+const GO=/proceed|\byes\b|continue|go ahead|carry go|do am|\bok(ay)?\b|tesiwaju|beeni|\bbeni\b|gaa n.?ihu|\bee\b|ci gaba|\btoh\b/,
+      NO=/cancel|\bstop\b|fagile|kagbuo|\bsoke\b|leave am|\bno\b|dakata/,
+      BK=/\bback\b|\bpada\b|laghachi|koma baya|go back/;
+const word=t=>{t=norm(t);return BK.test(t)?'back':NO.test(t)?'no':GO.test(t)?'go':''};
+const INTENTS=[['track',/track|where is|status/],['orders',/order|oda\b|ibere|umarni/],['lang',/language|ede\b|asusu|harshe/],
+  ['shop',/shop|store|ile itaja|ulo ahia|shago/],['add',/sell|add|product|post|upload|new|\bta\b|\bere\b|ahia|sayar|saka/],['home',/home|menu/],['profile',/profile|account|setting/]];
+const ACT={add:'Add a product',shop:'Open my shop',orders:'Show my orders',track:'Track my order',lang:'Change language',home:'Go home',profile:'Open my profile'};
+const intent=t=>{t=norm(t);const m=INTENTS.find(([,r])=>r.test(t));return m?m[0]:''};
+
+function micProblem(err){
+  const n=(err&&(err.name||err.code||err))||'';
+  if(n==='NotAllowedError'||n==='SecurityError')return 'Microphone permission was denied. Tap the lock (or tune) icon in the browser address bar, set Microphone to Allow for this site, then press the mic button again.';
+  if(n==='NotFoundError')return 'No microphone was found on this device. Plug one in, or type your description below instead.';
+  if(n==='NotReadableError')return 'The microphone is busy in another app or tab. Close it and try again, or type below instead.';
+  if(n==='OverconstrainedError')return 'This microphone could not be used by the browser. Type your description below instead.';
+  return 'The microphone could not be started ('+n+'). Check the microphone in the browser site settings, or type below instead.';
+}
+function ensureMic(ok,fail){
+  if(!SR){fail('unsupported');return}
+  if(!window.isSecureContext){fail('insecure');return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){fail('unavailable');return}
+  try{navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{try{st.getTracks().forEach(t=>t.stop())}catch(e){}ok()},fail)}
+  catch(e){fail('error')}
+}
+function voiceSearch(){
+  ensureMic(()=>{
+    try{const r=new SR;r.lang=T().rec;r.interimResults=false;r.maxAlternatives=1;
+      toast('Listening… speak your search');
+      r.onresult=e=>{const t=((e.results[0][0].transcript)||'').trim();
+        if(t){$('searchInput').value=t;renderMarket();toast('Searching for “'+t+'”')}};
+      r.onerror=()=>{toast('Could not hear that. Type your search instead.')};
+      r.start()}catch(e){toast('Voice search is not available here. Type instead.')}
+  },reason=>{
+    if(reason==='unsupported')toast('Voice search is not supported in this browser. Type instead.');
+    else if(reason==='insecure')toast('Voice search needs a secure (HTTPS) page. Type instead.');
+    else if(reason==='unavailable')toast('This browser cannot access the microphone. Type instead.');
+    else toast(micProblem(reason))});
+}
+function startVoice(mode){try{rec&&rec.abort()}catch(e){}sid++;pending=null;$('sheet').hidden=false;$('fab').hidden=true;$('vchip').hidden=true;$('heard').textContent='';
+  if(mode==='add')addAsk();else mainAsk()}
+function closeVoice(){sid++;try{rec&&rec.abort()}catch(e){}stopAudio();pending=null;$('sheet').hidden=true;$('orb').classList.remove('on');$('fab').hidden=(cur==='home'||cur==='welcome')}
+function listen(cb){pending=cb;const my=sid;const tok=talkTok={};$('orb').classList.add('on');
+  $('vstat').textContent='Requesting microphone permission…';
+  ensureMic(begin,reason=>{if(my!==sid)return;$('orb').classList.remove('on');
+    if(reason==='unsupported')$('vstat').textContent='Voice listening is not supported in this browser. You can still type below instead.';
+    else if(reason==='insecure')$('vstat').textContent='This page is not loaded securely (HTTPS), so the browser blocks the microphone. Open it over HTTPS or on localhost, or type below instead.';
+    else if(reason==='unavailable')$('vstat').textContent='This browser cannot access the microphone from this page. Type below instead.';
+    else $('vstat').textContent=micProblem(reason)});
+  function begin(){
+    if(my!==sid)return;
+    try{rec=new SR;rec.lang=T().rec;rec.interimResults=false;rec.maxAlternatives=1;
+      rec.onstart=()=>{if(my===sid)$('vstat').textContent='Listening… speak now'};
+      rec.onresult=e=>{if(my!==sid||talkTok!==tok)return;const txt=((e.results[0][0].transcript)||'').trim();
+        if(!txt)return;const now=Date.now();
+        if(txt===lastHeard&&(now-lastHeardAt)<2000)return;lastHeard=txt;lastHeardAt=now;got(txt)};
+      rec.onerror=e=>{if(my!==sid)return;const err=e.error||'';
+        if(err==='not-allowed'||err==='service-not-allowed'){$('vstat').textContent='Microphone access was denied for speech recognition. Allow the microphone for this site in the browser address bar, then try again. You can also type below.'}
+        else if(err==='no-speech'){$('vstat').textContent='I heard nothing. Speak a little louder, then tap Try again — or type below.'}
+        else if(err==='network'){$('vstat').textContent='Speech recognition needs an internet connection right now and could not reach it. Check your connection and try again, or type below.'}
+        else if(err==='service-failure'){$('vstat').textContent='The speech recognition service failed. Try again in a moment, or type below.'}
+        else if(err==='language-not-supported'||err==='bad-grammar'){$('vstat').textContent='Voice recognition does not support this language on your phone. Choose another language, or type below.'}
+        else{$('vstat').textContent='Voice problem ('+err+'). Tap Try again, or type below.'}};
+      rec.onend=()=>{if(my===sid)$('orb').classList.remove('on')};
+      rec.start()}
+    catch(e){if(my===sid){$('vstat').textContent='Could not start voice listening. Type below instead.';$('orb').classList.remove('on')}}
+  }
+}
+function got(t){const cb=pending;pending=null;$('heard').textContent='“'+t+'”';cb&&cb(t)}
+$('vsend').onclick=()=>{const v=$('vtype').value.trim();if(v&&pending){$('vtype').value='';try{rec&&rec.abort()}catch(e){}got(v)}};
+$('vtype').onkeydown=e=>{if(e.key==='Enter')$('vsend').click()};
+$('vretry').onclick=()=>{sid++;try{rec&&rec.abort()}catch(e){}lastTurn&&lastTurn()};
+$('vclose').onclick=closeVoice;
+$('orb').onclick=()=>startVoice();$('fab').onclick=()=>startVoice();
+
+function turn(prompt,handler){lastTurn=()=>turn(prompt,handler);say(prompt,()=>listen(handler))}
+// Read back what was heard, then wait for proceed / cancel / back
+function confirmStep(text,yes,backFn){
+  const again=()=>{lastTurn=()=>confirmStep(text,yes,backFn);
+    say(T().read(text),()=>listen(t=>{const w=word(t);
+      if(w==='go')yes();else if(w==='no'){say('Cancelled.',()=>{closeVoice();go(homeFor())})}
+      else if(w==='back')backFn();else say(T().huh,again)}))};again()}
+function mainAsk(){turn(T().ask,t=>{const i=intent(t);if(!i)return say(T().huh,mainAsk);
+  $('vchip').hidden=false;$('vchip').textContent='Action: '+ACT[i];confirmStep(t,()=>act(i),mainAsk)})}
+function act(i){
+  if(i==='add'){if(isBuyer()){closeVoice();toast('Posting products is for Sellers. Browse the market instead.');go('market')}else{go('add');return addAsk()}return}
+  if((i==='shop'||i==='home')&&isBuyer()){closeVoice();go('market');return}
+  if(i==='track'){const o=S.orders[S.orders.length-1];go('orders');return say(o?trackText(o):'You have no orders yet.',closeVoice)}
+  if(i==='profile'){closeVoice();go('profile');return}
+  closeVoice();go(i)}
+function addAsk(){if(cur!=='add')go('add');
+  turn(T().desc,t=>{fillFrom(t);$('typed').value=t;
+    confirmStep(t,()=>{go('review');reviewAsk()},addAsk)})}
+function reviewAsk(){readDraft();lastTurn=reviewAsk;$('rbText').textContent=T().post(draft);
+  say(T().post(draft),()=>listen(t=>{const w=word(t);
+    if(w==='go'){closeVoice();postIt()}
+    else if(w==='no'){closeVoice();go(homeFor())}
+    else if(w==='back'){closeVoice();toast('Edit the details, then post am.')}
+    else say(T().huh,reviewAsk)}))}
+
+/* --- Start --- */
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(hasTTS)speechSynthesis.getVoices();
+$('homeHint').textContent=SR?'Try saying: “Add product”, “My orders”, “Profile”':'Voice listening is not available in this browser. Use the buttons below.';
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('authWrap').hidden)closeAuth();if(!$('logoutWrap').hidden)$('logoutWrap').hidden=true}});
+if(!storageOK)setTimeout(()=>toast('Browser storage is blocked on this device: accounts and shop data will work for this visit only.'),800);
+applyA11y();
+updateAuthUI();go('welcome',false);
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talk-to-Sell - Ada sells bags</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Arial,sans-serif;background:#fff7fb;color:#333;line-height:1.5}
+main{max-width:600px;margin:0 auto;padding:16px}
+.top{background:#2e1065;color:#fff;padding:14px;text-align:center}
+.top h1{margin:0;font-size:24px}
+.card{background:#fff;border:2px solid #f5c6da;border-radius:16px;padding:20px;margin:14px 0;text-align:center}
+.card h2{font-size:26px;color:#2e1065;margin:8px 0}
+.btn{border:0;border-radius:12px;padding:14px 18px;font-size:20px;font-weight:700;cursor:pointer;min-height:60px;width:100%;margin:6px 0}
+.btn-voice{background:#fff;color:#6d28d9;border:3px solid #6d28d9}
+.btn-yes{background:#15803d;color:#fff;font-size:26px;min-height:80px}
+.btn-no{background:#fff;color:#333;border:3px solid #333;font-size:26px;min-height:80px}
+.two{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+#out{font-size:22px;font-weight:800;color:#2e1065;min-height:32px;margin-top:10px}
+.small{font-size:15px;color:#666}
+</style>
+</head>
+<body>
+<div class="top"><h1>Talk-to-Sell 🎤</h1><div>Ada sells bags - fake demo</div></div>
+<main>
+<div class="card">
+<h2>Hello! I sell bags.<br>Price 1000.<br>Do you want to buy?</h2>
+<button class="btn btn-voice" onclick="speak()">🔊 Play voice</button>
+<div class="two">
+<button class="btn btn-yes" onclick="answer(true)">1 - YES</button>
+<button class="btn btn-no" onclick="answer(false)">2 - NO</button>
+</div>
+<p id="out"></p>
+<p class="small">Basic phone: press 1 or 2 on keyboard.<br>Low reading: tap Play voice to hear.<br>Fake demo only. No real money, no real number.</p>
+</div>
+</main>
+<script>
+function speak(){
+var t="Hello! I sell bags. Price 1000. Do you want to buy? Press 1 for Yes, 2 for No.";
+document.getElementById('out').textContent="Playing voice...";
+try{var s=new SpeechSynthesisUtterance(t);speechSynthesis.cancel();speechSynthesis.speak(s);}catch(e){}
+}
+function answer(yes){
+var o=document.getElementById('out');
+if(yes){o.textContent="You said YES! Thank you. Ada will meet you tomorrow.";try{var s=new SpeechSynthesisUtterance("You said yes! Thank you.");speechSynthesis.cancel();speechSynthesis.speak(s);}catch(e){}}
+else{o.textContent="You said NO. No problem. Thank you!";}
+}
+document.addEventListener('keydown',function(e){
+if(e.key==='1')answer(true);
+if(e.key==='2')answer(false);
+});
+</script>
+</body>
+</html>
